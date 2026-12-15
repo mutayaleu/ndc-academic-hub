@@ -1,0 +1,3559 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDC Academic Hub — Quiz & Term Exam Tracker</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ndc: {
+              bg: '#090d16',
+              surface: '#0f172a',
+              card: '#111827',
+              cyan: '#38bdf8',
+              indigo: '#818cf8',
+              emerald: '#34d399',
+              amber: '#fbbf24',
+              rose: '#fb7185'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-secondary: #0b101c;
+      --surface-card: rgba(17, 24, 39, 0.76);
+      --surface-sidebar: rgba(11, 16, 28, 0.9);
+      --surface-subtle: rgba(15, 23, 42, 0.78);
+      --surface-input: rgba(15, 23, 42, 0.92);
+      --border-soft: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.34);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-tertiary: #34d399;
+      --accent-warm: #fbbf24;
+      --accent-danger: #fb7185;
+      --accent-contrast: #090d16;
+      --glow-1: rgba(56, 189, 248, 0.11);
+      --glow-2: rgba(129, 140, 248, 0.09);
+      --glow-3: rgba(52, 211, 153, 0.07);
+    }
+
+    /* ===================================================================== */
+    /* DARK MODE + 5 APPEARANCE THEMES (WINTER, FIRE, STUDY, SPORTS, MUSIC) */
+    /* ===================================================================== */
+    html.dark[data-theme="winter"] {
+      --bg-main: #07111f;
+      --bg-secondary: #091729;
+      --surface-card: rgba(11, 27, 48, 0.78);
+      --surface-sidebar: rgba(7, 19, 36, 0.92);
+      --surface-subtle: rgba(13, 33, 58, 0.82);
+      --surface-input: rgba(8, 22, 41, 0.94);
+      --border-soft: rgba(125, 211, 252, 0.18);
+      --border-strong: rgba(125, 211, 252, 0.4);
+      --text-primary: #f0f9ff;
+      --text-secondary: #bae6fd;
+      --text-muted: #7dd3fc;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #a5f3fc;
+      --accent-tertiary: #67e8f9;
+      --accent-warm: #e0f2fe;
+      --accent-contrast: #061324;
+      --glow-1: rgba(56, 189, 248, 0.15);
+      --glow-2: rgba(165, 243, 252, 0.11);
+      --glow-3: rgba(14, 165, 233, 0.1);
+    }
+
+    html.dark[data-theme="fire"] {
+      --bg-main: #140808;
+      --bg-secondary: #1c0b0a;
+      --surface-card: rgba(34, 13, 12, 0.8);
+      --surface-sidebar: rgba(24, 9, 9, 0.92);
+      --surface-subtle: rgba(45, 17, 15, 0.84);
+      --surface-input: rgba(28, 10, 10, 0.95);
+      --border-soft: rgba(251, 146, 60, 0.2);
+      --border-strong: rgba(249, 115, 22, 0.45);
+      --text-primary: #fff7ed;
+      --text-secondary: #fed7aa;
+      --text-muted: #fdba74;
+      --accent-primary: #f97316;
+      --accent-secondary: #ef4444;
+      --accent-tertiary: #fbbf24;
+      --accent-warm: #facc15;
+      --accent-contrast: #1a0705;
+      --glow-1: rgba(249, 115, 22, 0.16);
+      --glow-2: rgba(239, 68, 68, 0.12);
+      --glow-3: rgba(251, 191, 36, 0.08);
+    }
+
+    html.dark[data-theme="study"] {
+      --bg-main: #091310;
+      --bg-secondary: #0d1a16;
+      --surface-card: rgba(15, 31, 26, 0.8);
+      --surface-sidebar: rgba(10, 22, 18, 0.92);
+      --surface-subtle: rgba(20, 41, 34, 0.84);
+      --surface-input: rgba(12, 26, 22, 0.95);
+      --border-soft: rgba(52, 211, 153, 0.18);
+      --border-strong: rgba(52, 211, 153, 0.42);
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --text-muted: #6ee7b7;
+      --accent-primary: #34d399;
+      --accent-secondary: #2dd4bf;
+      --accent-tertiary: #a3e635;
+      --accent-warm: #fde68a;
+      --accent-contrast: #061812;
+      --glow-1: rgba(52, 211, 153, 0.14);
+      --glow-2: rgba(45, 212, 191, 0.1);
+      --glow-3: rgba(163, 230, 53, 0.08);
+    }
+
+    html.dark[data-theme="sports"] {
+      --bg-main: #080d1e;
+      --bg-secondary: #0c132b;
+      --surface-card: rgba(15, 25, 56, 0.8);
+      --surface-sidebar: rgba(9, 16, 38, 0.92);
+      --surface-subtle: rgba(21, 35, 76, 0.84);
+      --surface-input: rgba(11, 19, 44, 0.95);
+      --border-soft: rgba(96, 165, 250, 0.2);
+      --border-strong: rgba(59, 130, 246, 0.45);
+      --text-primary: #eff6ff;
+      --text-secondary: #bfdbfe;
+      --text-muted: #93c5fd;
+      --accent-primary: #3b82f6;
+      --accent-secondary: #06b6d4;
+      --accent-tertiary: #facc15;
+      --accent-warm: #fbbf24;
+      --accent-contrast: #071026;
+      --glow-1: rgba(59, 130, 246, 0.16);
+      --glow-2: rgba(6, 182, 212, 0.11);
+      --glow-3: rgba(250, 204, 21, 0.09);
+    }
+
+    html.dark[data-theme="music"] {
+      --bg-main: #12091d;
+      --bg-secondary: #190d29;
+      --surface-card: rgba(31, 15, 51, 0.8);
+      --surface-sidebar: rgba(21, 10, 36, 0.92);
+      --surface-subtle: rgba(42, 21, 69, 0.84);
+      --surface-input: rgba(24, 12, 41, 0.95);
+      --border-soft: rgba(192, 132, 252, 0.22);
+      --border-strong: rgba(232, 121, 249, 0.45);
+      --text-primary: #faf5ff;
+      --text-secondary: #e9d5ff;
+      --text-muted: #d8b4fe;
+      --accent-primary: #c084fc;
+      --accent-secondary: #f472b6;
+      --accent-tertiary: #22d3ee;
+      --accent-warm: #fb7185;
+      --accent-contrast: #170826;
+      --glow-1: rgba(192, 132, 252, 0.16);
+      --glow-2: rgba(244, 114, 182, 0.12);
+      --glow-3: rgba(34, 211, 238, 0.09);
+    }
+
+    /* ===================================================================== */
+    /* LIGHT MODE + 5 APPEARANCE THEMES (WINTER, FIRE, STUDY, SPORTS, MUSIC) */
+    /* ===================================================================== */
+    html.light {
+      --bg-main: #f4f7fb;
+      --bg-secondary: #ffffff;
+      --surface-card: rgba(255, 255, 255, 0.88);
+      --surface-sidebar: rgba(255, 255, 255, 0.94);
+      --surface-subtle: rgba(241, 245, 249, 0.9);
+      --surface-input: #ffffff;
+      --border-soft: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.35);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-tertiary: #059669;
+      --accent-warm: #d97706;
+      --accent-danger: #e11d48;
+      --accent-contrast: #ffffff;
+      --glow-1: rgba(2, 132, 199, 0.1);
+      --glow-2: rgba(79, 70, 229, 0.08);
+      --glow-3: rgba(5, 150, 105, 0.07);
+    }
+
+    html.light[data-theme="winter"] {
+      --bg-main: #eff8ff;
+      --bg-secondary: #f8fcff;
+      --surface-card: rgba(255, 255, 255, 0.88);
+      --surface-sidebar: rgba(248, 252, 255, 0.95);
+      --surface-subtle: rgba(224, 242, 254, 0.72);
+      --surface-input: #ffffff;
+      --border-soft: rgba(2, 132, 199, 0.16);
+      --border-strong: rgba(3, 105, 161, 0.36);
+      --text-primary: #082f49;
+      --text-secondary: #0c4a6e;
+      --text-muted: #0369a1;
+      --accent-primary: #0284c7;
+      --accent-secondary: #0ea5e9;
+      --accent-tertiary: #0891b2;
+      --accent-warm: #0284c7;
+      --accent-contrast: #ffffff;
+      --glow-1: rgba(14, 165, 233, 0.15);
+      --glow-2: rgba(125, 211, 252, 0.22);
+      --glow-3: rgba(56, 189, 248, 0.12);
+    }
+
+    html.light[data-theme="fire"] {
+      --bg-main: #fff7ed;
+      --bg-secondary: #fffaf5;
+      --surface-card: rgba(255, 255, 255, 0.9);
+      --surface-sidebar: rgba(255, 250, 245, 0.95);
+      --surface-subtle: rgba(255, 237, 213, 0.75);
+      --surface-input: #ffffff;
+      --border-soft: rgba(234, 88, 12, 0.16);
+      --border-strong: rgba(220, 38, 38, 0.35);
+      --text-primary: #290e06;
+      --text-secondary: #7c2d12;
+      --text-muted: #9a3412;
+      --accent-primary: #ea580c;
+      --accent-secondary: #dc2626;
+      --accent-tertiary: #d97706;
+      --accent-warm: #ea580c;
+      --accent-contrast: #ffffff;
+      --glow-1: rgba(249, 115, 22, 0.14);
+      --glow-2: rgba(239, 68, 68, 0.1);
+      --glow-3: rgba(251, 191, 36, 0.14);
+    }
+
+    html.light[data-theme="study"] {
+      --bg-main: #f3f8f5;
+      --bg-secondary: #fafdf9;
+      --surface-card: rgba(255, 255, 255, 0.9);
+      --surface-sidebar: rgba(248, 252, 249, 0.95);
+      --surface-subtle: rgba(220, 252, 231, 0.65);
+      --surface-input: #ffffff;
+      --border-soft: rgba(5, 150, 105, 0.16);
+      --border-strong: rgba(4, 120, 87, 0.36);
+      --text-primary: #06281e;
+      --text-secondary: #064e3b;
+      --text-muted: #047857;
+      --accent-primary: #059669;
+      --accent-secondary: #0d9488;
+      --accent-tertiary: #65a30d;
+      --accent-warm: #b45309;
+      --accent-contrast: #ffffff;
+      --glow-1: rgba(16, 185, 129, 0.13);
+      --glow-2: rgba(20, 184, 166, 0.1);
+      --glow-3: rgba(132, 204, 22, 0.1);
+    }
+
+    html.light[data-theme="sports"] {
+      --bg-main: #f0f5ff;
+      --bg-secondary: #f8faff;
+      --surface-card: rgba(255, 255, 255, 0.9);
+      --surface-sidebar: rgba(248, 250, 255, 0.95);
+      --surface-subtle: rgba(219, 234, 254, 0.72);
+      --surface-input: #ffffff;
+      --border-soft: rgba(37, 99, 235, 0.16);
+      --border-strong: rgba(29, 78, 216, 0.36);
+      --text-primary: #0c1942;
+      --text-secondary: #1e3a8a;
+      --text-muted: #1d4ed8;
+      --accent-primary: #2563eb;
+      --accent-secondary: #0891b2;
+      --accent-tertiary: #ca8a04;
+      --accent-warm: #d97706;
+      --accent-contrast: #ffffff;
+      --glow-1: rgba(37, 99, 235, 0.13);
+      --glow-2: rgba(6, 182, 212, 0.1);
+      --glow-3: rgba(234, 179, 8, 0.12);
+    }
+
+    html.light[data-theme="music"] {
+      --bg-main: #fbf5ff;
+      --bg-secondary: #fdfaff;
+      --surface-card: rgba(255, 255, 255, 0.9);
+      --surface-sidebar: rgba(252, 248, 255, 0.95);
+      --surface-subtle: rgba(243, 232, 255, 0.75);
+      --surface-input: #ffffff;
+      --border-soft: rgba(147, 51, 234, 0.16);
+      --border-strong: rgba(219, 39, 119, 0.34);
+      --text-primary: #270942;
+      --text-secondary: #581c87;
+      --text-muted: #7e22ce;
+      --accent-primary: #9333ea;
+      --accent-secondary: #db2777;
+      --accent-tertiary: #0891b2;
+      --accent-warm: #e11d48;
+      --accent-contrast: #ffffff;
+      --glow-1: rgba(147, 51, 234, 0.13);
+      --glow-2: rgba(236, 72, 153, 0.11);
+      --glow-3: rgba(34, 211, 238, 0.09);
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .ambient-bg {
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--glow-1) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, var(--glow-2) 0%, transparent 44%),
+        radial-gradient(circle at 50% 92%, var(--glow-3) 0%, transparent 46%);
+    }
+
+    /* Thematic Surface Textures & Rim Effects */
+    html[data-theme="winter"] .glass-card {
+      box-shadow: 0 12px 32px -14px rgba(14, 165, 233, 0.25), inset 0 1px 0 0 rgba(224, 242, 254, 0.28);
+    }
+
+    html[data-theme="fire"] .glass-card {
+      box-shadow: 0 14px 36px -14px rgba(249, 115, 22, 0.34), inset 0 1px 0 0 rgba(254, 215, 170, 0.26);
+    }
+
+    html[data-theme="winter"] .glass-card {
+      box-shadow: 0 14px 36px -14px rgba(14, 165, 233, 0.28), inset 0 1px 0 0 rgba(224, 242, 254, 0.35);
+    }
+
+    html[data-theme="study"] .ambient-bg {
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--glow-1) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, var(--glow-2) 0%, transparent 44%),
+        radial-gradient(var(--border-soft) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+    }
+
+    html[data-theme="sports"] .ambient-bg {
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--glow-1) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, var(--glow-2) 0%, transparent 44%),
+        repeating-linear-gradient(-45deg, transparent, transparent 28px, var(--border-soft) 28px, var(--border-soft) 29px);
+    }
+
+    html[data-theme="music"] .glass-card {
+      box-shadow: 0 14px 38px -14px rgba(192, 132, 252, 0.32), inset 0 1px 0 0 rgba(244, 114, 182, 0.26);
+    }
+
+    /* Screen-Blended Green-Screen Style Theme Scene Layer */
+    #theme-scene-canvas {
+      mix-blend-mode: screen;
+      opacity: 0.94;
+      transition: opacity 0.4s ease;
+    }
+    html.light #theme-scene-canvas {
+      mix-blend-mode: normal;
+      opacity: 0.62;
+    }
+
+    /* Thematic Edge Vignette Overlay */
+    #theme-vignette-overlay {
+      transition: background 0.45s ease, box-shadow 0.45s ease;
+    }
+    html[data-theme="fire"] #theme-vignette-overlay {
+      background: linear-gradient(to top, rgba(234, 88, 12, 0.22) 0%, rgba(220, 38, 38, 0.08) 18%, transparent 44%);
+    }
+    html[data-theme="winter"] #theme-vignette-overlay {
+      box-shadow: inset 0 0 95px rgba(125, 211, 252, 0.18);
+    }
+    html[data-theme="sports"] #theme-vignette-overlay {
+      background: radial-gradient(ellipse at 50% 0%, rgba(59, 130, 246, 0.16) 0%, transparent 55%);
+    }
+    html[data-theme="music"] #theme-vignette-overlay {
+      background: linear-gradient(to top, rgba(192, 132, 252, 0.16) 0%, transparent 35%);
+    }
+    html[data-theme="study"] #theme-vignette-overlay {
+      background: radial-gradient(circle at 82% 14%, rgba(52, 211, 153, 0.12) 0%, transparent 45%);
+    }
+
+    /* Equalizer Bars Animation for Music Theme */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.18s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.36s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.12s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.28s; }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.32);
+    }
+
+    .glass-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .glass-sidebar {
+      background: var(--surface-sidebar);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-right: 1px solid var(--border-soft);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .theme-subtle {
+      background: var(--surface-subtle);
+      border-color: var(--border-soft);
+    }
+
+    .theme-input {
+      background-color: var(--surface-input) !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-soft) !important;
+    }
+
+    .theme-input:focus {
+      border-color: var(--accent-primary) !important;
+      outline: none;
+    }
+
+    .theme-primary-btn {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: var(--accent-contrast);
+    }
+
+    .theme-accent-text {
+      color: var(--accent-primary);
+    }
+
+    .theme-secondary-text {
+      color: var(--accent-secondary);
+    }
+
+    .theme-tertiary-text {
+      color: var(--accent-tertiary);
+    }
+
+    .theme-warm-text {
+      color: var(--accent-warm);
+    }
+
+    .theme-text-primary {
+      color: var(--text-primary);
+    }
+
+    .theme-text-secondary {
+      color: var(--text-secondary);
+    }
+
+    .theme-text-muted {
+      color: var(--text-muted);
+    }
+
+    .theme-bar-primary {
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    }
+
+    .theme-bar-tertiary {
+      background: linear-gradient(90deg, var(--accent-tertiary), var(--accent-primary));
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 9999px;
+    }
+
+    /* Tab Fade-in Animation */
+    .tab-panel {
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom Checkbox */
+    .neon-checkbox {
+      appearance: none;
+      width: 1.2rem;
+      height: 1.2rem;
+      border-radius: 0.375rem;
+      border: 1.5px solid var(--accent-primary);
+      background: var(--surface-input);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+    .neon-checkbox:checked {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));
+      border-color: transparent;
+    }
+    .neon-checkbox:checked::after {
+      content: '✓';
+      color: var(--accent-contrast);
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body class="ambient-bg min-h-screen flex flex-col lg:flex-row relative">
+
+  <!-- Layer 1: Full-Screen Green-Screen Style Animated Theme Scene (Burning Fire Blaze, Aurora, Floodlights, Spectrum Waves, Orbital Geometry) -->
+  <canvas id="theme-scene-canvas" class="fixed inset-0 z-0 pointer-events-none w-full h-full"></canvas>
+
+  <!-- Layer 2: Crisp Foreground Theme Particles (Sparks, Snowflakes, Formulas, Speed Streaks, Music Notes) -->
+  <canvas id="theme-ambient-canvas" class="fixed inset-0 z-0 pointer-events-none w-full h-full"></canvas>
+
+  <!-- Layer 3: Thematic Rim & Vignette Atmosphere -->
+  <div id="theme-vignette-overlay" class="fixed inset-0 z-0 pointer-events-none"></div>
+
+  <!-- Subtle Thematic Corner Watermark -->
+  <div id="theme-watermark" class="fixed bottom-4 left-4 lg:left-76 z-0 pointer-events-none opacity-15 transition-all duration-500"></div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- AUTHENTICATION SCREEN (LOCKED TO FIRE THEME, NO THEME/SOUND CONTROLS) -->
+  <!-- ===================================================================== -->
+  <div id="auth-screen" class="fixed inset-0 z-40 overflow-y-auto flex items-center justify-center p-4 sm:p-6 bg-transparent">
+    <div class="w-full max-w-lg glass-card rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden my-auto border border-orange-500/30">
+      <div class="h-1.5 w-full rounded-full theme-bar-primary mb-5"></div>
+
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center mb-5">
+        <div class="w-14 h-14 rounded-2xl theme-primary-btn p-[2px] shadow-lg mb-3 relative">
+          <div class="w-full h-full glass-card rounded-[14px] flex items-center justify-center">
+            <span class="font-mono font-extrabold theme-accent-text text-lg">NDC</span>
+          </div>
+          <span class="absolute -top-1.5 -right-1.5 text-sm">🔥</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold theme-text-primary tracking-tight">NDC Academic Hub</h1>
+        <p class="text-xs theme-text-muted mt-1">Notre Dame College, Dhaka • Quiz & Term Exam Portal</p>
+      </div>
+
+      <!-- Remembered Student Accounts Quick Login Strip -->
+      <div id="remembered-accounts-section" class="hidden mb-5 p-3.5 rounded-2xl theme-subtle border">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-mono uppercase tracking-wider theme-accent-text font-bold">Remembered Student Accounts</span>
+          <span class="text-[10px] theme-text-muted">Click to sign in</span>
+        </div>
+        <div id="remembered-accounts-list" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Auth Tab Switcher -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl theme-subtle border mb-6">
+        <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold transition theme-primary-btn shadow cursor-pointer">
+          Log In
+        </button>
+        <button type="button" id="auth-tab-signup" onclick="switchAuthTab('signup')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold transition theme-text-muted cursor-pointer">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- LOG IN FORM -->
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1.5">Email or Student ID</label>
+          <input type="text" id="login-identifier" placeholder="e.g., nafi@ndc.edu.bd or 1260412" required class="w-full theme-input border rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1.5">Password</label>
+          <input type="password" id="login-password" minlength="3" maxlength="12" placeholder="Enter your password (3–12 chars)" required class="w-full theme-input border rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl text-sm font-bold theme-primary-btn hover:opacity-95 shadow-lg transition cursor-pointer">
+          Log In to Dashboard
+        </button>
+
+        <p class="text-center text-xs theme-text-muted pt-2">
+          Don't have an account yet?
+          <button type="button" onclick="switchAuthTab('signup')" class="theme-accent-text hover:underline font-semibold ml-1 cursor-pointer">Create one now</button>
+        </p>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="signup-form" onsubmit="handleSignup(event)" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Full Name <span class="text-rose-400">*</span></label>
+          <input type="text" id="signup-fullname" placeholder="e.g., Al Mutayaleu Nafi" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">College Roll <span class="text-rose-400">*</span></label>
+            <input type="text" id="signup-roll" placeholder="e.g., 1260412" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Group <span class="text-rose-400">*</span></label>
+            <select id="signup-group" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm">
+              <option value="Group 1" selected>Group 1</option>
+              <option value="Group 2">Group 2</option>
+              <option value="Group 3">Group 3</option>
+              <option value="Group 4">Group 4</option>
+              <option value="Group 5">Group 5</option>
+              <option value="Group 6">Group 6</option>
+              <option value="Group 7">Group 7</option>
+              <option value="Group 8">Group 8</option>
+              <option value="Group 9">Group 9</option>
+              <option value="Group 10">Group 10</option>
+              <option value="Group 11">Group 11</option>
+              <option value="Group 12">Group 12</option>
+              <option value="Group 13">Group 13</option>
+              <option value="Group 14">Group 14</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Session <span class="text-rose-400">*</span></label>
+            <select id="signup-session" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm font-mono">
+              <option value="2026-2027" selected>2026-2027</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">HSC Batch <span class="text-rose-400">*</span></label>
+            <select id="signup-batch" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm font-mono">
+              <option value="HSC 2028" selected>HSC 2028</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Email or Student ID <span class="text-rose-400">*</span></label>
+          <input type="text" id="signup-identifier" placeholder="e.g., nafi@ndc.edu.bd or 1260412" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Password <span class="text-rose-400">*</span></label>
+            <input type="password" id="signup-password" placeholder="Min 3, max 12 chars" minlength="3" maxlength="12" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Confirm Password <span class="text-rose-400">*</span></label>
+            <input type="password" id="signup-confirm-password" placeholder="Re-enter password" minlength="3" maxlength="12" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm" />
+          </div>
+        </div>
+        <p class="text-[11px] theme-text-muted">Create a password (min 3 characters, max 12 characters).</p>
+
+        <button type="submit" id="signup-submit-btn" class="w-full py-3 mt-1 rounded-xl text-sm font-bold theme-primary-btn hover:opacity-95 shadow-lg transition cursor-pointer">
+          Create Student Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Top Header -->
+  <header id="app-mobile-header" class="hidden lg:hidden sticky top-0 z-30 glass-sidebar px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div id="mobile-user-avatar-wrap" class="w-9 h-9 rounded-xl theme-primary-btn p-[1.5px] shrink-0 overflow-hidden">
+        <div id="mobile-user-avatar" class="w-full h-full glass-card rounded-[10px] flex items-center justify-center font-mono font-bold theme-accent-text text-xs overflow-hidden">
+          NDC
+        </div>
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-bold text-sm tracking-tight theme-text-primary truncate">NDC Academic Hub</h1>
+        <p id="mobile-user-subtitle" class="text-[11px] theme-text-muted truncate">Group 1 • HSC 2028</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" onclick="toggleColorMode()" class="mode-toggle-btn p-2 rounded-xl theme-subtle border theme-accent-text cursor-pointer" title="Toggle Light / Dark Mode">
+        <i data-lucide="sun-moon" class="w-4 h-4"></i>
+      </button>
+      <button id="mobile-menu-btn" class="p-2 rounded-xl theme-subtle border theme-accent-text cursor-pointer">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="hidden fixed inset-y-0 left-0 z-30 w-72 glass-sidebar transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out flex-col justify-between lg:sticky lg:top-0 lg:h-screen">
+    <div class="p-5 overflow-y-auto">
+      <!-- Brand Identity -->
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl theme-primary-btn p-[1.5px] shadow-md">
+            <div class="w-full h-full glass-card rounded-[14px] flex items-center justify-center">
+              <span class="font-mono font-extrabold theme-accent-text text-base">NDC</span>
+            </div>
+          </div>
+          <div>
+            <h1 class="font-bold text-base tracking-tight theme-text-primary leading-tight">NDC Academic Hub</h1>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium theme-accent-text mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
+              Notre Dame College, Dhaka
+            </span>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="lg:hidden p-1.5 rounded-lg theme-text-muted cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Personalized Student Profile Card -->
+      <div class="rounded-2xl theme-subtle border p-3.5 mb-5">
+        <div class="flex items-start justify-between gap-2.5 mb-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="sidebar-avatar-box" class="w-11 h-11 rounded-xl theme-primary-btn p-[1.5px] shrink-0 overflow-hidden">
+              <div id="sidebar-user-avatar" class="w-full h-full glass-card rounded-[10px] flex items-center justify-center font-mono font-bold text-xs theme-accent-text overflow-hidden">
+                ST
+              </div>
+            </div>
+            <div class="min-w-0">
+              <div id="sidebar-user-name" class="text-sm font-bold theme-text-primary truncate">Student Name</div>
+              <span id="sidebar-user-roll" class="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold theme-subtle border theme-warm-text">
+                Roll: N/A
+              </span>
+            </div>
+          </div>
+          <button onclick="openProfileModal()" class="p-1.5 rounded-lg glass-card theme-accent-text transition shrink-0 cursor-pointer" title="Edit Profile, Photo, Socials & Theme">
+            <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Connected Social Badges in Sidebar -->
+        <div id="sidebar-socials-container" class="flex flex-wrap gap-1.5 mt-2"></div>
+
+        <div class="grid grid-cols-3 gap-1.5 mt-2.5 pt-2.5 border-t border-[var(--border-soft)] text-[10px] font-mono">
+          <div>
+            <span class="theme-text-muted block">GROUP</span>
+            <span id="sidebar-user-group" class="theme-text-primary font-semibold truncate block">Group 1</span>
+          </div>
+          <div>
+            <span class="theme-text-muted block">SESSION</span>
+            <span id="sidebar-user-session" class="theme-text-primary font-semibold">2026-2027</span>
+          </div>
+          <div>
+            <span class="theme-text-muted block">BATCH</span>
+            <span id="sidebar-user-batch" class="theme-tertiary-text font-semibold">HSC 2028</span>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-[var(--border-soft)]">
+          <div class="flex justify-between text-[11px] theme-text-muted mb-1">
+            <span>Overall Syllabus</span>
+            <span id="sidebar-syllabus-pct" class="font-mono theme-accent-text font-semibold">0%</span>
+          </div>
+          <div class="w-full h-1.5 theme-subtle rounded-full overflow-hidden">
+            <div id="sidebar-syllabus-bar" class="h-full theme-bar-tertiary rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="space-y-1.5" id="nav-links">
+        <button data-tab="overview" class="nav-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Overview & Marks</span>
+        </button>
+        <button data-tab="routine" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer">
+          <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+          <span>Exam & Quiz Routine</span>
+        </button>
+        <button data-tab="syllabus" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i>
+          <span>Syllabus Tracker</span>
+        </button>
+        <button data-tab="studies" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer">
+          <span class="flex items-center gap-3">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>Completed & Incomplete</span>
+          </span>
+          <span id="nav-incomplete-badge" class="font-mono text-[11px] px-2 py-0.5 rounded-full theme-subtle border theme-warm-text">0</span>
+        </button>
+        <button data-tab="planner" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer">
+          <i data-lucide="target" class="w-4 h-4"></i>
+          <span>Plan to Complete</span>
+        </button>
+        <button data-tab="questions" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer">
+          <span class="flex items-center gap-3">
+            <i data-lucide="help-circle" class="w-4 h-4"></i>
+            <span>Practice Questions</span>
+          </span>
+          <span id="nav-questions-badge" class="font-mono text-[11px] px-2 py-0.5 rounded-full theme-subtle border theme-tertiary-text">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Account & Profile Controls (No Backup or Clear All buttons) -->
+    <div class="p-4 border-t border-[var(--border-soft)] space-y-2">
+      <button onclick="openProfileModal()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold theme-subtle border theme-accent-text hover:opacity-90 transition cursor-pointer">
+        <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>
+        Profile, Socials & Theme
+      </button>
+      <button onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 transition cursor-pointer">
+        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+        Log Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main id="app-main" class="hidden relative z-10 flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+
+    <!-- Theme, Light/Dark Mode & Ambient Sound Selector Bar (Dashboard Only) -->
+    <div class="glass-card rounded-2xl px-4 py-3 mb-5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-[11px] font-mono uppercase tracking-wider theme-text-muted mr-1">Theme:</span>
+        <button type="button" onclick="selectAppearanceTheme('winter')" data-theme-pill="winter" class="theme-pill px-3 py-1 rounded-xl text-xs font-semibold border cursor-pointer transition">❄️ Winter</button>
+        <button type="button" onclick="selectAppearanceTheme('fire')" data-theme-pill="fire" class="theme-pill px-3 py-1 rounded-xl text-xs font-semibold border cursor-pointer transition">🔥 Fire</button>
+        <button type="button" onclick="selectAppearanceTheme('study')" data-theme-pill="study" class="theme-pill px-3 py-1 rounded-xl text-xs font-semibold border cursor-pointer transition">📚 Study</button>
+        <button type="button" onclick="selectAppearanceTheme('sports')" data-theme-pill="sports" class="theme-pill px-3 py-1 rounded-xl text-xs font-semibold border cursor-pointer transition">🏆 Sports</button>
+        <button type="button" onclick="selectAppearanceTheme('music')" data-theme-pill="music" class="theme-pill px-3 py-1 rounded-xl text-xs font-semibold border cursor-pointer transition">🎵 Music</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between xl:justify-end gap-2.5">
+        <!-- Music Equalizer Visualizer (visible especially in Music theme or when sound is active) -->
+        <div id="theme-eq-badge" class="hidden sm:flex items-end gap-1 h-4 px-2.5 py-1 rounded-lg theme-subtle border eq-paused" title="Ambient Theme Audio Visualizer">
+          <span class="eq-bar w-0.5 h-2.5 rounded-full bg-[var(--accent-primary)]"></span>
+          <span class="eq-bar w-0.5 h-3 rounded-full bg-[var(--accent-secondary)]"></span>
+          <span class="eq-bar w-0.5 h-2 rounded-full bg-[var(--accent-tertiary)]"></span>
+          <span class="eq-bar w-0.5 h-3 rounded-full bg-[var(--accent-primary)]"></span>
+          <span class="eq-bar w-0.5 h-2.5 rounded-full bg-[var(--accent-secondary)]"></span>
+        </div>
+
+        <span id="active-theme-status" class="text-[11px] font-mono theme-text-muted">Winter • Dark Mode</span>
+
+        <!-- Ambient Background Sound On/Off Control -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl theme-subtle border">
+          <button type="button" id="sound-toggle-btn" onclick="toggleAmbientSound()" class="flex items-center gap-1.5 text-xs font-bold theme-accent-text cursor-pointer transition" title="Toggle Low-Volume Theme Background Music">
+            <i id="sound-toggle-icon" data-lucide="volume-x" class="w-3.5 h-3.5"></i>
+            <span id="sound-toggle-label">Sound Off</span>
+          </button>
+          <input type="range" id="sound-volume-slider" min="5" max="45" value="18" oninput="updateAmbientVolume(this.value)" class="w-14 accent-[var(--accent-primary)] cursor-pointer" title="Ambient Music Volume" />
+        </div>
+
+        <!-- Light / Dark Mode Toggle -->
+        <button type="button" onclick="toggleColorMode()" class="mode-toggle-btn px-3 py-1.5 rounded-xl text-xs font-bold theme-subtle border theme-text-primary flex items-center gap-1.5 cursor-pointer transition">
+          <i data-lucide="sun-moon" class="w-3.5 h-3.5 theme-accent-text"></i>
+          <span class="mode-label">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Context Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono theme-accent-text uppercase tracking-wider mb-1">
+          <span id="header-user-meta">Group 1 • Session 2026-2027 • HSC 2028</span>
+          <span>•</span>
+          <span id="current-date-display">Dec 2026</span>
+        </div>
+        <h2 id="page-title" class="text-2xl sm:text-3xl font-extrabold theme-text-primary tracking-tight">Overview & Marks Analytics</h2>
+      </div>
+
+      <!-- Quick Action Bar -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="openProfileModal()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium theme-subtle border theme-warm-text transition cursor-pointer">
+          <span id="header-user-avatar-mini" class="w-5 h-5 rounded-full theme-primary-btn inline-flex items-center justify-center text-[10px] font-mono font-bold overflow-hidden">ST</span>
+          <span id="header-user-badge">Student</span>
+        </button>
+        <button onclick="switchTab('overview'); openModal('add-score-modal')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold theme-primary-btn hover:opacity-95 shadow-md transition cursor-pointer">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          Add Quiz / Term Score
+        </button>
+        <button onclick="switchTab('planner')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium theme-subtle border theme-tertiary-text transition cursor-pointer">
+          <i data-lucide="timer" class="w-4 h-4"></i>
+          Study Sprint
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: OVERVIEW & MARKS ANALYTICS (Quiz & Term Exam Marks & Avg)    -->
+    <!-- =================================================================== -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- KPI Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <!-- KPI 1: Overall Quiz Average -->
+        <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-medium theme-text-muted uppercase tracking-wider">Quiz Average</p>
+              <h3 id="kpi-quiz-avg" class="text-3xl font-mono font-extrabold theme-accent-text mt-2">0.0%</h3>
+              <p id="kpi-quiz-sub" class="text-xs theme-text-muted mt-1.5">Across 0 recorded quizzes</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl theme-subtle border theme-accent-text flex items-center justify-center">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 2: Term Exam Average -->
+        <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-medium theme-text-muted uppercase tracking-wider">Term Exam Average</p>
+              <h3 id="kpi-term-avg" class="text-3xl font-mono font-extrabold theme-secondary-text mt-2">0.0%</h3>
+              <p id="kpi-term-gpa" class="text-xs theme-text-muted font-medium mt-1.5">Est. GPA: 0.00 (No Data)</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl theme-subtle border theme-secondary-text flex items-center justify-center">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 3: Syllabus Completion -->
+        <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-medium theme-text-muted uppercase tracking-wider">Syllabus Completed</p>
+              <h3 id="kpi-syllabus-pct" class="text-3xl font-mono font-extrabold theme-tertiary-text mt-2">0%</h3>
+              <p id="kpi-syllabus-count" class="text-xs theme-text-muted mt-1.5">0 of 0 chapters finished</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl theme-subtle border theme-tertiary-text flex items-center justify-center">
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 4: Next Exam Countdown -->
+        <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-medium theme-text-muted uppercase tracking-wider">Next Scheduled Exam</p>
+              <h3 id="kpi-next-exam-days" class="text-2xl font-mono font-extrabold theme-warm-text mt-2">--</h3>
+              <p id="kpi-next-exam-name" class="text-xs theme-text-secondary truncate max-w-[190px] mt-1.5">No Upcoming Exam</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl theme-subtle border theme-warm-text flex items-center justify-center">
+              <i data-lucide="hourglass" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Subject Performance Bars + Standing Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Subject-wise Average Visualizer -->
+        <div class="glass-card rounded-2xl p-5 lg:col-span-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <h3 class="text-base font-bold theme-text-primary">Subject-Wise Quiz & Term Performance</h3>
+              <p class="text-xs theme-text-muted">Live percentage breakdown across HSC Science subjects</p>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+              <span class="flex items-center gap-1.5 theme-accent-text"><span class="w-2.5 h-2.5 rounded-sm theme-bar-primary"></span> Quiz Avg</span>
+              <span class="flex items-center gap-1.5 theme-tertiary-text"><span class="w-2.5 h-2.5 rounded-sm theme-bar-tertiary"></span> Term Exam</span>
+            </div>
+          </div>
+          <div id="subject-bars-container" class="space-y-4">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Grade & Standing Summary Card -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold theme-text-primary mb-1">Academic Standing</h3>
+            <p class="text-xs theme-text-muted mb-4">NCTB Grading Scale & Focus Alerts</p>
+
+            <div class="p-4 rounded-xl theme-subtle border mb-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs theme-text-muted">Combined Weighted Score</span>
+                <span id="combined-grade-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border theme-subtle theme-text-muted">N/A (0.00)</span>
+              </div>
+              <div class="text-2xl font-mono font-extrabold theme-text-primary" id="combined-avg-display">0.0%</div>
+              <p class="text-[11px] theme-text-muted mt-1">20% Quiz Weight + 80% Terminal Exam Weight</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h4 class="text-xs font-semibold uppercase tracking-wider theme-text-muted">Priority Attention</h4>
+              <div id="focus-subjects-list" class="space-y-2">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openModal('add-score-modal')" class="mt-5 w-full py-2.5 rounded-xl theme-subtle border theme-accent-text text-xs font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="plus" class="w-4 h-4"></i> Record New Exam Mark
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Marks Ledger Table -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-bold theme-text-primary">Quiz & Term Exam Marks Ledger</h3>
+            <p class="text-xs theme-text-muted">All recorded NDC Quiz Rounds & Terminal Exam marks with automatic percentage & grade calculation</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="marks-filter-subject" onchange="renderMarks()" class="theme-input border text-xs rounded-xl px-3 py-2">
+              <option value="ALL">All Subjects</option>
+            </select>
+            <select id="marks-filter-type" onchange="renderMarks()" class="theme-input border text-xs rounded-xl px-3 py-2">
+              <option value="ALL">All Types (Quiz & Term)</option>
+              <option value="Quiz">Quiz Only</option>
+              <option value="Term">Term Exam Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border-soft)] text-[11px] font-mono uppercase theme-text-muted">
+                <th class="py-3 px-3">Subject</th>
+                <th class="py-3 px-3">Assessment Title</th>
+                <th class="py-3 px-3">Type</th>
+                <th class="py-3 px-3">Date</th>
+                <th class="py-3 px-3">Score</th>
+                <th class="py-3 px-3">Percentage</th>
+                <th class="py-3 px-3">Grade</th>
+                <th class="py-3 px-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="marks-table-body" class="divide-y divide-[var(--border-soft)] text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: EXAM & QUIZ ROUTINE                                          -->
+    <!-- =================================================================== -->
+    <section id="tab-routine" class="tab-panel hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-bold text-white">NDC Quiz & 1st Terminal Exam Schedule</h3>
+          <p class="text-xs text-slate-400">Filter by All, Upcoming, or Completed exams, inspect syllabus scope, and toggle completion status</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800">
+            <button onclick="setRoutineFilter('ALL')" id="rf-ALL" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-400 text-slate-950 cursor-pointer">All</button>
+            <button onclick="setRoutineFilter('UPCOMING')" id="rf-UPCOMING" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">Upcoming</button>
+            <button onclick="setRoutineFilter('COMPLETED')" id="rf-COMPLETED" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">Completed</button>
+          </div>
+          <button onclick="openModal('add-routine-modal')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-400 text-slate-950 hover:opacity-90 transition cursor-pointer">
+            <i data-lucide="calendar-plus" class="w-4 h-4"></i> Add Exam Date
+          </button>
+        </div>
+      </div>
+
+      <!-- Routine Cards / Schedule Grid -->
+      <div id="routine-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: SYLLABUS TRACKER                                             -->
+    <!-- =================================================================== -->
+    <section id="tab-syllabus" class="tab-panel hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-bold theme-text-primary">HSC Science Syllabus Checklist</h3>
+          <p class="text-xs theme-text-muted">Check off completed chapters—your progress syncs automatically to Completed & Incomplete Studies</p>
+        </div>
+        <button onclick="openModal('add-chapter-modal')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold theme-primary-btn hover:opacity-95 transition cursor-pointer">
+          <i data-lucide="book-plus" class="w-4 h-4"></i> Add Chapter
+        </button>
+      </div>
+
+      <div id="syllabus-subjects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: COMPLETED & INCOMPLETE STUDIES                               -->
+    <!-- =================================================================== -->
+    <section id="tab-studies" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Incomplete Studies Column -->
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <h3 class="text-base font-bold theme-text-primary">Incomplete Studies</h3>
+            </div>
+            <span id="studies-incomplete-count" class="px-2.5 py-0.5 rounded-full text-xs font-mono theme-subtle border theme-warm-text">0 Chapters</span>
+          </div>
+          <div id="incomplete-studies-list" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Completed Studies Column -->
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <h3 class="text-base font-bold theme-text-primary">Completed Studies</h3>
+            </div>
+            <span id="studies-completed-count" class="px-2.5 py-0.5 rounded-full text-xs font-mono theme-subtle border theme-tertiary-text">0 Chapters</span>
+          </div>
+          <div id="completed-studies-list" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: PLAN TO COMPLETE STUDIES                                     -->
+    <!-- =================================================================== -->
+    <section id="tab-planner" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Study Milestones List -->
+        <div class="glass-card rounded-2xl p-5 lg:col-span-2 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold theme-text-primary">Action Plan & Study Milestones</h3>
+              <p id="planner-projection-text" class="text-xs theme-text-muted mt-0.5">Add syllabus chapters to see study projections.</p>
+            </div>
+            <button onclick="openModal('add-plan-modal')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold theme-primary-btn hover:opacity-95 transition cursor-pointer shrink-0">
+              <i data-lucide="plus" class="w-4 h-4"></i> Add Study Goal
+            </button>
+          </div>
+          <div id="study-plan-list" class="space-y-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- 25-Minute NDC Focus Sprint Timer -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-center text-center">
+          <span class="px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider theme-subtle border theme-accent-text mb-3">NDC Focus Sprint</span>
+          <div id="timer-display" class="text-5xl font-mono font-extrabold theme-text-primary my-3">25:00</div>
+          <p class="text-xs theme-text-muted mb-5">25-minute deep focus block for chapter completion & problem solving</p>
+          <div class="flex items-center gap-2.5 w-full">
+            <button id="timer-toggle-btn" onclick="toggleTimer()" class="flex-1 py-2.5 rounded-xl text-xs font-bold theme-primary-btn hover:opacity-95 transition cursor-pointer">
+              Start Focus
+            </button>
+            <button onclick="resetTimer()" class="px-4 py-2.5 rounded-xl text-xs font-semibold theme-subtle border theme-text-secondary hover:opacity-90 transition cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: QUESTIONS FOR COMPLETED STUDIES                              -->
+    <!-- =================================================================== -->
+    <section id="tab-questions" class="tab-panel hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-bold theme-text-primary">Practice Questions & Revision Bank</h3>
+          <p class="text-xs theme-text-muted">Store Creative Questions (CQ), MCQs, and key formulas for completed chapters</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="questions-filter-subject" onchange="renderQuestions()" class="theme-input border text-xs rounded-xl px-3 py-2">
+            <option value="ALL">All Subjects</option>
+          </select>
+          <button onclick="openModal('add-question-modal')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold theme-primary-btn hover:opacity-95 transition cursor-pointer">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Practice Question
+          </button>
+        </div>
+      </div>
+
+      <div id="questions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS (ADD SCORE, ROUTINE, CHAPTER, PLAN, QUESTION, PROFILE)         -->
+  <!-- ===================================================================== -->
+
+  <!-- Modal 1: Add Quiz / Term Score -->
+  <div id="add-score-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold theme-text-primary">Add Quiz or Term Exam Score</h3>
+        <button onclick="closeModal('add-score-modal')" class="theme-text-muted cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="handleAddScore(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Subject</label>
+          <select id="score-subject" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Assessment Type</label>
+            <select id="score-type" onchange="adjustTotalMarksDefault()" class="w-full theme-input border rounded-xl px-3 py-2 text-sm">
+              <option value="Quiz">Quiz</option>
+              <option value="Term">Term Exam</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Exam Date</label>
+            <input type="date" id="score-date" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm font-mono" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Assessment Title</label>
+          <input type="text" id="score-title" placeholder="e.g., Quiz Round 1 or 1st Terminal Exam" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Obtained Marks</label>
+            <input type="number" step="0.5" min="0" id="score-obtained" placeholder="e.g., 18" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Total Marks</label>
+            <input type="number" step="0.5" min="1" id="score-total" value="20" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm font-mono" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('add-score-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold theme-subtle border theme-text-secondary cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold theme-primary-btn cursor-pointer">Save Score</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Add Exam / Quiz Routine -->
+  <div id="add-routine-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold theme-text-primary">Add Exam or Quiz Date</h3>
+        <button onclick="closeModal('add-routine-modal')" class="theme-text-muted cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="handleAddRoutine(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Subject</label>
+          <select id="routine-subject" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Type</label>
+            <select id="routine-type" class="w-full theme-input border rounded-xl px-3 py-2 text-sm">
+              <option value="Quiz">Quiz</option>
+              <option value="Term Exam">Term Exam</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Date</label>
+            <input type="date" id="routine-date" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm font-mono" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Time Slot</label>
+          <input type="text" id="routine-time" placeholder="e.g., 10:00 AM - 10:30 AM" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Syllabus Scope / Chapters</label>
+          <input type="text" id="routine-scope" placeholder="e.g., Chapter 2: Vectors & Chapter 4: Newtonian Mechanics" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('add-routine-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold theme-subtle border theme-text-secondary cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold theme-primary-btn cursor-pointer">Add to Routine</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Add Syllabus Chapter -->
+  <div id="add-chapter-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold theme-text-primary">Add Syllabus Chapter</h3>
+        <button onclick="closeModal('add-chapter-modal')" class="theme-text-muted cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="handleAddChapter(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Subject</label>
+          <select id="chapter-subject" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Chapter Name</label>
+          <input type="text" id="chapter-title" placeholder="e.g., Chapter 2: Vectors" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Est. Study Hours</label>
+            <input type="number" min="1" max="50" id="chapter-hours" value="4" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Priority</label>
+            <select id="chapter-priority" class="w-full theme-input border rounded-xl px-3 py-2 text-sm">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('add-chapter-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold theme-subtle border theme-text-secondary cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold theme-primary-btn cursor-pointer">Add Chapter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Add Study Plan Goal -->
+  <div id="add-plan-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold theme-text-primary">Add Study Milestone</h3>
+        <button onclick="closeModal('add-plan-modal')" class="theme-text-muted cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="handleAddPlan(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Subject</label>
+          <select id="plan-subject" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Study Task / Milestone</label>
+          <input type="text" id="plan-task" placeholder="e.g., Solve 30 CQ math problems from Vector" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Target Date</label>
+            <input type="date" id="plan-date" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Duration (Hours)</label>
+            <input type="number" step="0.5" min="0.5" max="15" id="plan-duration" value="2" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm font-mono" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('add-plan-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold theme-subtle border theme-text-secondary cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold theme-primary-btn cursor-pointer">Save Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 5: Add Practice Question -->
+  <div id="add-question-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold theme-text-primary">Add Practice Question</h3>
+        <button onclick="closeModal('add-question-modal')" class="theme-text-muted cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="handleAddQuestion(event)" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Subject</label>
+            <select id="q-subject" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Question Type</label>
+            <select id="q-type" class="w-full theme-input border rounded-xl px-3 py-2 text-sm">
+              <option value="CQ">Creative (CQ)</option>
+              <option value="MCQ">MCQ</option>
+              <option value="Formula">Key Formula</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Chapter / Topic</label>
+          <input type="text" id="q-chapter" placeholder="e.g., Chapter 3: Periodic Properties" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Question Prompt</label>
+          <textarea id="q-prompt" rows="2" placeholder="Write the question stem or problem..." required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Solution / Key Steps</label>
+          <textarea id="q-answer" rows="3" placeholder="Write the step-by-step solution or formula..." required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm font-mono"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('add-question-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold theme-subtle border theme-text-secondary cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold theme-primary-btn cursor-pointer">Save Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 7: Profile, Photo, Social Media & Theme Settings Modal -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card rounded-2xl w-full max-w-xl p-6 my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl theme-subtle border theme-warm-text flex items-center justify-center">
+            <i data-lucide="user-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold theme-text-primary">Student Profile, Socials & Appearance</h3>
+            <p id="profile-identifier-display" class="text-[11px] font-mono theme-text-muted">ID: student@ndc.edu.bd</p>
+          </div>
+        </div>
+        <button onclick="closeModal('profile-modal')" class="theme-text-muted hover:opacity-80 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form onsubmit="handleUpdateProfile(event)" class="space-y-4">
+        <!-- Profile Photo Upload Section -->
+        <div class="p-3.5 rounded-2xl theme-subtle border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="modal-avatar-preview" class="w-14 h-14 rounded-2xl theme-primary-btn p-[2px] shrink-0 overflow-hidden">
+              <div id="modal-avatar-inner" class="w-full h-full glass-card rounded-[13px] flex items-center justify-center font-mono font-bold text-sm theme-accent-text overflow-hidden">
+                ST
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-bold theme-text-primary">Profile Photo</p>
+              <p class="text-[11px] theme-text-muted">Upload JPG, PNG, or WEBP (saved automatically)</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="px-3 py-1.5 rounded-xl text-xs font-bold theme-primary-btn cursor-pointer hover:opacity-95 transition">
+              Upload Photo
+              <input type="file" id="profile-photo-input" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="removeProfilePhoto()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold theme-subtle border theme-text-muted hover:text-rose-400 cursor-pointer transition">
+              Remove
+            </button>
+          </div>
+        </div>
+
+        <!-- Light/Dark Mode & 5 Themes Selector inside Profile -->
+        <div class="p-3.5 rounded-2xl theme-subtle border space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold theme-text-primary">Appearance Mode & Theme</span>
+            <button type="button" onclick="toggleColorMode()" class="mode-toggle-btn px-3 py-1 rounded-lg text-xs font-semibold glass-card border theme-text-primary flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="sun-moon" class="w-3.5 h-3.5 theme-accent-text"></i>
+              <span class="mode-label">Dark Mode</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+            <button type="button" onclick="selectAppearanceTheme('winter')" data-theme-pill="winter" class="theme-pill px-2 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition">❄️ Winter</button>
+            <button type="button" onclick="selectAppearanceTheme('fire')" data-theme-pill="fire" class="theme-pill px-2 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition">🔥 Fire</button>
+            <button type="button" onclick="selectAppearanceTheme('study')" data-theme-pill="study" class="theme-pill px-2 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition">📚 Study</button>
+            <button type="button" onclick="selectAppearanceTheme('sports')" data-theme-pill="sports" class="theme-pill px-2 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition">🏆 Sports</button>
+            <button type="button" onclick="selectAppearanceTheme('music')" data-theme-pill="music" class="theme-pill px-2 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition">🎵 Music</button>
+          </div>
+        </div>
+
+        <!-- Core Profile Fields -->
+        <div>
+          <label class="block text-xs font-medium theme-text-secondary mb-1">Full Name</label>
+          <input type="text" id="edit-fullname" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">College Roll</label>
+            <input type="text" id="edit-roll" required class="w-full theme-input border rounded-xl px-3.5 py-2 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Group</label>
+            <select id="edit-group" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm">
+              <option value="Group 1">Group 1</option>
+              <option value="Group 2">Group 2</option>
+              <option value="Group 3">Group 3</option>
+              <option value="Group 4">Group 4</option>
+              <option value="Group 5">Group 5</option>
+              <option value="Group 6">Group 6</option>
+              <option value="Group 7">Group 7</option>
+              <option value="Group 8">Group 8</option>
+              <option value="Group 9">Group 9</option>
+              <option value="Group 10">Group 10</option>
+              <option value="Group 11">Group 11</option>
+              <option value="Group 12">Group 12</option>
+              <option value="Group 13">Group 13</option>
+              <option value="Group 14">Group 14</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">Session</label>
+            <select id="edit-session" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm font-mono">
+              <option value="2026-2027" selected>2026-2027</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium theme-text-secondary mb-1">HSC Batch</label>
+            <select id="edit-batch" required class="w-full theme-input border rounded-xl px-3 py-2 text-sm font-mono">
+              <option value="HSC 2028" selected>HSC 2028</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Connected Social Media Accounts -->
+        <div class="p-3.5 rounded-2xl theme-subtle border space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold theme-text-primary">Connected Social Media Accounts</span>
+            <span class="text-[10px] font-mono theme-text-muted">Username or URL</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] theme-text-muted mb-1">Facebook</label>
+              <input type="text" id="social-facebook" placeholder="e.g., fb.com/username or handle" class="w-full theme-input border rounded-xl px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] theme-text-muted mb-1">Instagram</label>
+              <input type="text" id="social-instagram" placeholder="e.g., @username" class="w-full theme-input border rounded-xl px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] theme-text-muted mb-1">GitHub</label>
+              <input type="text" id="social-github" placeholder="e.g., github.com/username" class="w-full theme-input border rounded-xl px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] theme-text-muted mb-1">LinkedIn</label>
+              <input type="text" id="social-linkedin" placeholder="e.g., linkedin.com/in/username" class="w-full theme-input border rounded-xl px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] theme-text-muted mb-1">YouTube</label>
+              <input type="text" id="social-youtube" placeholder="e.g., @channelhandle" class="w-full theme-input border rounded-xl px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] theme-text-muted mb-1">Discord</label>
+              <input type="text" id="social-discord" placeholder="e.g., username" class="w-full theme-input border rounded-xl px-3 py-1.5 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-[var(--border-soft)]">
+          <button type="button" onclick="closeModal('profile-modal'); handleLogout();" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 transition cursor-pointer">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Log Out
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeModal('profile-modal')" class="px-3.5 py-2 rounded-xl text-xs font-semibold theme-subtle border theme-text-secondary cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold theme-primary-btn hover:opacity-95 cursor-pointer">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SELF-CONTAINED APPLICATION LOGIC, THEME ENGINE & PERSISTENCE        -->
+  <!-- ===================================================================== -->
+  <script>
+    const ACCOUNTS_KEY = 'ndc_academic_hub_accounts_v3';
+    const ACTIVE_SESSION_KEY = 'ndc_academic_hub_active_uid_v3';
+    const APPEARANCE_PREF_KEY = 'ndc_academic_hub_appearance_v3';
+
+    const VALID_THEMES = ['winter', 'fire', 'study', 'sports', 'music'];
+    const THEME_LABELS = {
+      winter: 'Winter',
+      fire: 'Fire',
+      study: 'Study',
+      sports: 'Sports',
+      music: 'Music'
+    };
+
+    const SUBJECTS = [
+      'Physics 1st Paper',
+      'Chemistry 1st Paper',
+      'Higher Math 1st Paper',
+      'Biology 1st Paper',
+      'ICT',
+      'Bangla 1st Paper',
+      'English 1st Paper'
+    ];
+
+    function createEmptyDashboardState() {
+      return {
+        marks: [],
+        routine: [],
+        syllabus: [],
+        plans: [],
+        questions: []
+      };
+    }
+
+    let currentUser = null;
+    let appState = createEmptyDashboardState();
+    let routineFilter = 'ALL';
+
+    let appearancePref = {
+      mode: 'dark',
+      theme: 'winter'
+    };
+
+    let isAuthScreenActive = true;
+
+    function loadAppearancePref() {
+      try {
+        const raw = localStorage.getItem(APPEARANCE_PREF_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appearancePref.mode = parsed.mode === 'light' ? 'light' : 'dark';
+          appearancePref.theme = VALID_THEMES.includes(parsed.theme) ? parsed.theme : 'winter';
+        }
+      } catch (e) {}
+    }
+
+    function saveAppearancePref() {
+      try {
+        localStorage.setItem(APPEARANCE_PREF_KEY, JSON.stringify(appearancePref));
+      } catch (e) {}
+      if (currentUser) {
+        const accounts = getAllAccounts();
+        const key = currentUser.identifier.toLowerCase();
+        if (accounts[key]) {
+          accounts[key].appearance = { ...appearancePref };
+          currentUser.appearance = { ...appearancePref };
+          saveAllAccounts(accounts);
+        }
+      }
+    }
+
+    function getEffectiveAppearance() {
+      if (isAuthScreenActive) {
+        return { mode: 'dark', theme: 'fire' };
+      }
+      return appearancePref;
+    }
+
+    function applyAppearance() {
+      const effective = getEffectiveAppearance();
+      const htmlEl = document.documentElement;
+      htmlEl.classList.remove('light', 'dark');
+      htmlEl.classList.add(effective.mode);
+      htmlEl.setAttribute('data-theme', effective.theme);
+
+      const modeText = effective.mode === 'light' ? 'Light' : 'Dark';
+      document.querySelectorAll('.mode-label').forEach(el => {
+        el.textContent = el.closest('.glass-card') ? `${modeText} Mode` : modeText;
+      });
+
+      const statusEl = document.getElementById('active-theme-status');
+      if (statusEl) {
+        statusEl.textContent = `${THEME_LABELS[effective.theme] || 'Winter'} • ${modeText} Mode`;
+      }
+
+      document.querySelectorAll('.theme-pill').forEach(btn => {
+        const isActive = btn.dataset.themePill === effective.theme;
+        if (isActive) {
+          btn.className = 'theme-pill px-2.5 py-1 rounded-xl text-xs font-bold theme-primary-btn border border-transparent shadow-sm cursor-pointer transition';
+        } else {
+          btn.className = 'theme-pill px-2.5 py-1 rounded-xl text-xs font-semibold theme-subtle border theme-text-secondary hover:opacity-90 cursor-pointer transition';
+        }
+      });
+
+      updateThemeWatermark(effective.theme);
+      resetThemeParticles(effective.theme);
+
+      if (!isAuthScreenActive && ambientAudio.isPlaying) {
+        switchAmbientThemeMusic(effective.theme);
+      }
+    }
+
+    function toggleColorMode() {
+      if (isAuthScreenActive) return;
+      appearancePref.mode = appearancePref.mode === 'dark' ? 'light' : 'dark';
+      applyAppearance();
+      saveAppearancePref();
+      showToast(`Switched to ${appearancePref.mode === 'light' ? 'Light' : 'Dark'} Mode (${THEME_LABELS[appearancePref.theme]})`);
+    }
+
+    function selectAppearanceTheme(themeName) {
+      if (isAuthScreenActive || !VALID_THEMES.includes(themeName)) return;
+      appearancePref.theme = themeName;
+      applyAppearance();
+      saveAppearancePref();
+      const modeText = appearancePref.mode === 'light' ? 'Light Mode' : 'Dark Mode';
+      showToast(`${THEME_LABELS[themeName]} Theme active (${modeText})`);
+    }
+
+    // =====================================================================
+    // DUAL-LAYER THEMATIC VISUAL GRAPHICS & GREEN-SCREEN SCENE ENGINE
+    // =====================================================================
+    const THEME_WATERMARKS = {
+      winter: `<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="1.3"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M12 6l-2-2m2 2l2-2M12 18l-2 2m2-2l2 2M6 12l-2-2m2 2l-2 2M18 12l-2-2m-2 2l2 2"/></svg>`,
+      fire: `<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="1.3"><path d="M12 2c.5 4.5-3 6.5-3 10.5a3 3 0 0 0 6 0c0-1.5-.8-2.8-1.5-4 2.8 1.2 4.5 4 4.5 7A6 6 0 0 1 6 15.5C6 10.5 9.5 6.5 12 2z"/></svg>`,
+      study: `<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="1.3"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"/></svg>`,
+      sports: `<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="1.3"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`,
+      music: `<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="1.3"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`
+    };
+
+    function updateThemeWatermark(theme) {
+      const wm = document.getElementById('theme-watermark');
+      if (wm) {
+        wm.innerHTML = THEME_WATERMARKS[theme] || '';
+      }
+    }
+
+    let themeParticles = [];
+    let fireTongues = [];
+    let currentParticleTheme = 'fire';
+    let sceneClock = 0;
+
+    function resetThemeParticles(theme) {
+      currentParticleTheme = theme;
+      const fxCanvas = document.getElementById('theme-ambient-canvas');
+      const sceneCanvas = document.getElementById('theme-scene-canvas');
+      if (!fxCanvas) return;
+
+      const w = fxCanvas.width = window.innerWidth;
+      const h = fxCanvas.height = window.innerHeight;
+      if (sceneCanvas) {
+        sceneCanvas.width = w;
+        sceneCanvas.height = h;
+      }
+
+      // Build dense multi-layered flame tongues along the bottom edge for Fire theme
+      const tongueCount = Math.max(28, Math.floor(w / 32));
+      fireTongues = Array.from({ length: tongueCount }, (_, i) => ({
+        baseX: (i / Math.max(1, tongueCount - 1)) * w + (Math.random() - 0.5) * 28,
+        width: 36 + Math.random() * 54,
+        baseHeight: Math.min(240, h * (0.16 + Math.random() * 0.16)),
+        speed: 0.035 + Math.random() * 0.045,
+        phase: Math.random() * Math.PI * 2,
+        swayAmp: 12 + Math.random() * 22,
+        layer: i % 3 // 0 = outer crimson-orange, 1 = mid bright orange, 2 = inner gold-white core
+      }));
+
+      const count = theme === 'fire'
+        ? Math.min(85, Math.max(45, Math.floor(w / 18)))
+        : Math.min(58, Math.max(26, Math.floor((w * h) / 30000)));
+
+      const studyGlyphs = ['π', 'Σ', 'Δ', '∫', 'θ', 'λ', 'Ω', '√', 'E=mc²', 'F=ma', 'sin θ'];
+      const musicGlyphs = ['♪', '♫', '♩', '♬', '𝄞'];
+
+      themeParticles = Array.from({ length: count }, () => {
+        if (theme === 'winter') {
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 1.6 + Math.random() * 3.8,
+            vx: -0.45 + Math.random() * 0.9,
+            vy: 0.65 + Math.random() * 1.4,
+            alpha: 0.35 + Math.random() * 0.55,
+            sway: Math.random() * Math.PI * 2,
+            crystal: Math.random() > 0.65
+          };
+        } else if (theme === 'fire') {
+          return {
+            x: Math.random() * w,
+            y: h - Math.random() * (h * 0.65),
+            r: 1.4 + Math.random() * 3.4,
+            vx: -0.75 + Math.random() * 1.5,
+            vy: -(1.1 + Math.random() * 2.4),
+            alpha: 0.45 + Math.random() * 0.55,
+            flicker: Math.random() * Math.PI * 2,
+            hot: Math.random() > 0.55
+          };
+        } else if (theme === 'study') {
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            glyph: studyGlyphs[Math.floor(Math.random() * studyGlyphs.length)],
+            size: 12 + Math.random() * 10,
+            vx: -0.22 + Math.random() * 0.44,
+            vy: -0.25 - Math.random() * 0.38,
+            alpha: 0.16 + Math.random() * 0.24,
+            rot: (Math.random() - 0.5) * 0.45
+          };
+        } else if (theme === 'sports') {
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            len: 32 + Math.random() * 68,
+            speed: 3.0 + Math.random() * 4.2,
+            alpha: 0.16 + Math.random() * 0.26
+          };
+        } else {
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            glyph: musicGlyphs[Math.floor(Math.random() * musicGlyphs.length)],
+            size: 15 + Math.random() * 12,
+            vx: -0.35 + Math.random() * 0.7,
+            vy: -0.55 - Math.random() * 0.65,
+            alpha: 0.26 + Math.random() * 0.36,
+            phase: Math.random() * Math.PI * 2
+          };
+        }
+      });
+    }
+
+    function renderThemeSceneLayer(ctx, w, h, theme, t) {
+      ctx.clearRect(0, 0, w, h);
+
+      if (theme === 'fire') {
+        // 1. Radiant Molten Coal Bed & Heat Glow along the bottom edge
+        const coalGrad = ctx.createLinearGradient(0, h, 0, h - Math.min(280, h * 0.34));
+        coalGrad.addColorStop(0, 'rgba(255, 220, 110, 0.72)');
+        coalGrad.addColorStop(0.22, 'rgba(249, 115, 22, 0.48)');
+        coalGrad.addColorStop(0.55, 'rgba(220, 38, 38, 0.22)');
+        coalGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = coalGrad;
+        ctx.fillRect(0, h - Math.min(280, h * 0.34), w, Math.min(280, h * 0.34));
+
+        // 2. Multi-Layered Green-Screen Style Burning Fire Tongues along entire bottom width
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        fireTongues.forEach(fl => {
+          const pulse = 0.78 + 0.26 * Math.sin(t * fl.speed * 60 + fl.phase) + 0.12 * Math.cos(t * fl.speed * 95 - fl.phase);
+          const fh = fl.baseHeight * pulse * (fl.layer === 0 ? 1.15 : fl.layer === 1 ? 0.9 : 0.62);
+          const fw = fl.width * (fl.layer === 0 ? 1.2 : fl.layer === 1 ? 0.92 : 0.62);
+          const tipX = fl.baseX + Math.sin(t * fl.speed * 48 + fl.phase) * fl.swayAmp;
+          const midWave = Math.cos(t * fl.speed * 65 + fl.phase) * (fl.swayAmp * 0.55);
+          const tipY = h - fh;
+
+          const grad = ctx.createLinearGradient(fl.baseX, h + 10, tipX, tipY);
+          if (fl.layer === 0) {
+            grad.addColorStop(0, 'rgba(239, 68, 68, 0.52)');
+            grad.addColorStop(0.5, 'rgba(249, 115, 22, 0.28)');
+            grad.addColorStop(1, 'rgba(234, 88, 12, 0)');
+          } else if (fl.layer === 1) {
+            grad.addColorStop(0, 'rgba(251, 146, 60, 0.62)');
+            grad.addColorStop(0.55, 'rgba(250, 204, 21, 0.32)');
+            grad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+          } else {
+            grad.addColorStop(0, 'rgba(254, 249, 195, 0.78)');
+            grad.addColorStop(0.5, 'rgba(253, 224, 71, 0.38)');
+            grad.addColorStop(1, 'rgba(251, 146, 60, 0)');
+          }
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(fl.baseX - fw * 0.55, h + 12);
+          ctx.bezierCurveTo(
+            fl.baseX - fw * 0.65,
+            h - fh * 0.38,
+            tipX - fw * 0.22 + midWave,
+            h - fh * 0.74,
+            tipX,
+            tipY
+          );
+          ctx.bezierCurveTo(
+            tipX + fw * 0.22 + midWave,
+            h - fh * 0.74,
+            fl.baseX + fw * 0.65,
+            h - fh * 0.38,
+            fl.baseX + fw * 0.55,
+            h + 12
+          );
+          ctx.closePath();
+          ctx.fill();
+        });
+        ctx.restore();
+      } else if (theme === 'winter') {
+        // Aurora Borealis Ribbons + Frosted Bottom Snowdrift
+        ctx.save();
+        for (let band = 0; band < 3; band++) {
+          const yBase = h * (0.14 + band * 0.08);
+          const auroraGrad = ctx.createLinearGradient(0, yBase - 60, 0, yBase + 90);
+          auroraGrad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+          auroraGrad.addColorStop(0.5, band === 1 ? 'rgba(45, 212, 191, 0.16)' : 'rgba(56, 189, 248, 0.18)');
+          auroraGrad.addColorStop(1, 'rgba(125, 211, 252, 0)');
+
+          ctx.fillStyle = auroraGrad;
+          ctx.beginPath();
+          ctx.moveTo(0, yBase + 90);
+          for (let x = 0; x <= w; x += 40) {
+            const wave = Math.sin(x * 0.004 + t * 0.8 + band * 1.4) * 28 + Math.cos(x * 0.009 - t * 0.5) * 14;
+            ctx.lineTo(x, yBase + wave);
+          }
+          ctx.lineTo(w, yBase + 90);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Soft Frosted Snowbank along bottom edge
+        const driftGrad = ctx.createLinearGradient(0, h, 0, h - 90);
+        driftGrad.addColorStop(0, 'rgba(186, 230, 253, 0.22)');
+        driftGrad.addColorStop(1, 'rgba(186, 230, 253, 0)');
+        ctx.fillStyle = driftGrad;
+        ctx.fillRect(0, h - 90, w, 90);
+        ctx.restore();
+      } else if (theme === 'study') {
+        // Rotating Orbital Atom & Architectural Compass Geometry in Upper-Right
+        ctx.save();
+        const cx = w * 0.82;
+        const cy = h * 0.24;
+        const radius = Math.min(w, h) * 0.18;
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.16)';
+        ctx.lineWidth = 1.2;
+
+        for (let r = 0; r < 3; r++) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(t * 0.18 + (r * Math.PI) / 3);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, radius, radius * 0.36, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          const angle = t * (1.1 + r * 0.25) + r * 2;
+          ctx.fillStyle = 'rgba(163, 230, 53, 0.55)';
+          ctx.beginPath();
+          ctx.arc(Math.cos(angle) * radius, Math.sin(angle) * radius * 0.36, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      } else if (theme === 'sports') {
+        // Sweeping Stadium Floodlight Beams & Glowing Track Arc
+        ctx.save();
+        const beamOrigins = [w * 0.12, w * 0.88];
+        beamOrigins.forEach((ox, idx) => {
+          const sweep = Math.sin(t * 0.65 + idx * 2.1) * 0.28 + (idx === 0 ? 0.45 : -0.45);
+          const bx = ox + Math.sin(sweep) * h * 0.85;
+          const beamGrad = ctx.createLinearGradient(ox, 0, bx, h * 0.85);
+          beamGrad.addColorStop(0, 'rgba(96, 165, 250, 0.24)');
+          beamGrad.addColorStop(0.6, 'rgba(6, 182, 212, 0.08)');
+          beamGrad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+
+          ctx.fillStyle = beamGrad;
+          ctx.beginPath();
+          ctx.moveTo(ox - 18, 0);
+          ctx.lineTo(ox + 18, 0);
+          ctx.lineTo(bx + 150, h * 0.85);
+          ctx.lineTo(bx - 150, h * 0.85);
+          ctx.closePath();
+          ctx.fill();
+        });
+        ctx.restore();
+      } else if (theme === 'music') {
+        // Multi-Ribbon Neon Audio Spectrum Waves across Lower Screen
+        ctx.save();
+        const waveConfigs = [
+          { color: 'rgba(192, 132, 252, 0.28)', amp: 34, freq: 0.011, speed: 2.2, yOffset: h - 75 },
+          { color: 'rgba(244, 114, 182, 0.24)', amp: 26, freq: 0.016, speed: -1.8, yOffset: h - 55 },
+          { color: 'rgba(34, 211, 238, 0.20)', amp: 20, freq: 0.022, speed: 2.9, yOffset: h - 38 }
+        ];
+        waveConfigs.forEach(wc => {
+          ctx.fillStyle = wc.color;
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          for (let x = 0; x <= w; x += 18) {
+            const envelope = Math.sin((x / w) * Math.PI);
+            const y = wc.yOffset + Math.sin(x * wc.freq + t * wc.speed) * wc.amp * envelope;
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+    }
+
+    function animateThemeCanvas() {
+      sceneClock += 0.016;
+      const sceneCanvas = document.getElementById('theme-scene-canvas');
+      if (sceneCanvas) {
+        const sCtx = sceneCanvas.getContext('2d');
+        renderThemeSceneLayer(sCtx, sceneCanvas.width, sceneCanvas.height, currentParticleTheme, sceneClock);
+      }
+
+      const canvas = document.getElementById('theme-ambient-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const style = getComputedStyle(document.documentElement);
+      const primaryColor = style.getPropertyValue('--accent-primary').trim() || '#38bdf8';
+      const secondaryColor = style.getPropertyValue('--accent-secondary').trim() || '#818cf8';
+
+      themeParticles.forEach((p, idx) => {
+        ctx.save();
+        if (currentParticleTheme === 'winter') {
+          p.sway += 0.022;
+          p.x += p.vx + Math.sin(p.sway) * 0.42;
+          p.y += p.vy;
+          if (p.y > h + 10) { p.y = -10; p.x = Math.random() * w; }
+          if (p.x > w + 10) p.x = -10;
+          if (p.x < -10) p.x = w + 10;
+
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = idx % 2 === 0 ? primaryColor : secondaryColor;
+          ctx.strokeStyle = secondaryColor;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (p.crystal) {
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(p.x - p.r * 1.8, p.y);
+            ctx.lineTo(p.x + p.r * 1.8, p.y);
+            ctx.moveTo(p.x, p.y - p.r * 1.8);
+            ctx.lineTo(p.x, p.y + p.r * 1.8);
+            ctx.stroke();
+          }
+        } else if (currentParticleTheme === 'fire') {
+          p.flicker += 0.1;
+          p.x += p.vx + Math.sin(p.flicker) * 0.55;
+          p.y += p.vy;
+          if (p.y < -12) {
+            p.y = h - Math.random() * 45;
+            p.x = Math.random() * w;
+          }
+          if (p.x > w + 10) p.x = -10;
+          if (p.x < -10) p.x = w + 10;
+
+          ctx.globalAlpha = Math.max(0.2, p.alpha * (0.7 + 0.3 * Math.sin(p.flicker)));
+          ctx.fillStyle = p.hot ? '#fde047' : (idx % 3 === 0 ? secondaryColor : primaryColor);
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = primaryColor;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (currentParticleTheme === 'study') {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -24) { p.y = h + 24; p.x = Math.random() * w; }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = idx % 2 === 0 ? primaryColor : secondaryColor;
+          ctx.font = `600 ${p.size}px "JetBrains Mono", monospace`;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillText(p.glyph, 0, 0);
+        } else if (currentParticleTheme === 'sports') {
+          p.x += p.speed;
+          p.y -= p.speed * 0.45;
+          if (p.x > w + 80 || p.y < -80) {
+            p.x = -60 + Math.random() * (w * 0.6);
+            p.y = h + 40;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.strokeStyle = idx % 2 === 0 ? primaryColor : secondaryColor;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - p.len, p.y + p.len * 0.45);
+          ctx.stroke();
+        } else {
+          p.phase += 0.035;
+          p.x += p.vx + Math.sin(p.phase) * 0.5;
+          p.y += p.vy;
+          if (p.y < -24) { p.y = h + 24; p.x = Math.random() * w; }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = idx % 2 === 0 ? primaryColor : secondaryColor;
+          ctx.font = `700 ${p.size}px Inter, sans-serif`;
+          ctx.fillText(p.glyph, p.x, p.y);
+        }
+        ctx.restore();
+      });
+
+      requestAnimationFrame(animateThemeCanvas);
+    }
+
+    window.addEventListener('resize', () => {
+      resetThemeParticles(getEffectiveAppearance().theme);
+    });
+
+    // =====================================================================
+    // RICH 4-LAYER PROCEDURAL THEME MUSIC ENGINE (WEB AUDIO API - DASHBOARD ONLY)
+    // =====================================================================
+    const ambientAudio = {
+      ctx: null,
+      masterGain: null,
+      noiseBuffer: null,
+      isPlaying: false,
+      volume: 0.18,
+      loopTimer: null,
+      step: 0,
+      activeTheme: null
+    };
+
+    const THEME_SOUNDTRACKS = {
+      // 1. Fire: Epic Cinematic D-Minor Hearth & Heroic Pluck + Crackling Embers
+      fire: {
+        tempoMs: 420,
+        leadWave: 'triangle',
+        padWave: 'sawtooth',
+        chords: [
+          [146.83, 220.00, 261.63, 349.23], // Dm7
+          [116.54, 174.61, 233.08, 293.66], // Bbmaj7
+          [130.81, 196.00, 261.63, 329.63], // Cmaj
+          [110.00, 164.81, 220.00, 277.18]  // A7sus/A
+        ],
+        bass: [73.42, 58.27, 65.41, 55.00],
+        melody: [293.66, 349.23, 440.00, 392.00, 349.23, 329.63, 293.66, 220.00],
+        crackle: true,
+        groove: 'cinematic'
+      },
+      // 2. Winter: Shimmering Crystal Celesta & Aurora Bell Arpeggios
+      winter: {
+        tempoMs: 460,
+        leadWave: 'sine',
+        padWave: 'sine',
+        chords: [
+          [220.00, 277.18, 329.63, 415.30], // Amaj7
+          [185.00, 220.00, 277.18, 329.63], // F#m7
+          [146.83, 220.00, 277.18, 329.63], // Dmaj7
+          [164.81, 246.94, 329.63, 415.30]  // E6
+        ],
+        bass: [110.00, 92.50, 73.42, 82.41],
+        melody: [659.25, 830.61, 987.77, 830.61, 659.25, 554.37, 493.88, 659.25],
+        crackle: false,
+        groove: 'celesta'
+      },
+      // 3. Study: Warm Lo-Fi Chill Rhodes Chords + Soft Vinyl Crackle & Mellow Beat
+      study: {
+        tempoMs: 480,
+        leadWave: 'sine',
+        padWave: 'triangle',
+        chords: [
+          [261.63, 329.63, 392.00, 493.88], // Cmaj7
+          [220.00, 261.63, 329.63, 392.00], // Am7
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [196.00, 246.94, 293.66, 349.23]  // G7
+        ],
+        bass: [130.81, 110.00, 87.31, 98.00],
+        melody: [523.25, 0, 493.88, 392.00, 440.00, 0, 392.00, 329.63],
+        crackle: true,
+        groove: 'lofi'
+      },
+      // 4. Sports: Energetic Uplifting Stadium Synth Pulse & Driving Anthem
+      sports: {
+        tempoMs: 310,
+        leadWave: 'sawtooth',
+        padWave: 'triangle',
+        chords: [
+          [164.81, 246.94, 329.63, 392.00], // Em
+          [130.81, 196.00, 261.63, 329.63], // C
+          [196.00, 246.94, 293.66, 392.00], // G
+          [146.83, 220.00, 293.66, 369.99]  // D
+        ],
+        bass: [82.41, 65.41, 98.00, 73.42],
+        melody: [329.63, 392.00, 493.88, 659.25, 587.33, 493.88, 392.00, 493.88],
+        crackle: false,
+        groove: 'stadium'
+      },
+      // 5. Music: Smooth Neo-Soul / Jazz-Lounge Rhodes & Syncopated Groove
+      music: {
+        tempoMs: 380,
+        leadWave: 'triangle',
+        padWave: 'sine',
+        chords: [
+          [146.83, 261.63, 329.63, 349.23], // Dm9
+          [196.00, 246.94, 329.63, 349.23], // G13
+          [130.81, 246.94, 293.66, 329.63], // Cmaj9
+          [220.00, 277.18, 349.23, 392.00]  // A7#5
+        ],
+        bass: [73.42, 98.00, 65.41, 110.00],
+        melody: [440.00, 523.25, 659.25, 587.33, 493.88, 440.00, 392.00, 493.88],
+        crackle: false,
+        groove: 'neosoul'
+      }
+    };
+
+    function ensureAudioContext() {
+      if (!ambientAudio.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return false;
+        ambientAudio.ctx = new AudioCtx();
+        ambientAudio.masterGain = ambientAudio.ctx.createGain();
+        ambientAudio.masterGain.gain.value = ambientAudio.volume * 0.38;
+        ambientAudio.masterGain.connect(ambientAudio.ctx.destination);
+
+        // Pre-build 2-second filtered noise buffer for fire crackle, vinyl warmth & hi-hats
+        const sampleRate = ambientAudio.ctx.sampleRate;
+        const length = sampleRate * 2;
+        const buffer = ambientAudio.ctx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        ambientAudio.noiseBuffer = buffer;
+      }
+      if (ambientAudio.ctx.state === 'suspended') {
+        ambientAudio.ctx.resume();
+      }
+      return true;
+    }
+
+    function playFilteredVoice(freq, durationSec, waveType, peakGain, cutoffHz = 1400, detuneCents = 0) {
+      if (!ambientAudio.ctx || !ambientAudio.masterGain || !ambientAudio.isPlaying || !freq) return;
+      const now = ambientAudio.ctx.currentTime;
+      const osc = ambientAudio.ctx.createOscillator();
+      const filter = ambientAudio.ctx.createBiquadFilter();
+      const gain = ambientAudio.ctx.createGain();
+
+      osc.type = waveType;
+      osc.frequency.setValueAtTime(freq, now);
+      if (detuneCents) osc.detune.setValueAtTime(detuneCents, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(cutoffHz, now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(220, cutoffHz * 0.45), now + durationSec);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(peakGain, now + Math.min(0.09, durationSec * 0.25));
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ambientAudio.masterGain);
+
+      osc.start(now);
+      osc.stop(now + durationSec + 0.05);
+    }
+
+    function playNoiseTexture(durationSec, filterType, freqHz, peakGain) {
+      if (!ambientAudio.ctx || !ambientAudio.masterGain || !ambientAudio.noiseBuffer || !ambientAudio.isPlaying) return;
+      const now = ambientAudio.ctx.currentTime;
+      const src = ambientAudio.ctx.createBufferSource();
+      const filter = ambientAudio.ctx.createBiquadFilter();
+      const gain = ambientAudio.ctx.createGain();
+
+      src.buffer = ambientAudio.noiseBuffer;
+      filter.type = filterType;
+      filter.frequency.setValueAtTime(freqHz, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ambientAudio.masterGain);
+
+      src.start(now, Math.random() * 1.2, durationSec);
+    }
+
+    function startAmbientLoop(theme) {
+      stopAmbientLoop(false);
+      if (isAuthScreenActive || !ensureAudioContext()) return;
+
+      ambientAudio.isPlaying = true;
+      ambientAudio.activeTheme = theme;
+      ambientAudio.step = 0;
+      updateSoundUI();
+
+      const track = THEME_SOUNDTRACKS[theme] || THEME_SOUNDTRACKS.study;
+
+      const tick = () => {
+        if (!ambientAudio.isPlaying || isAuthScreenActive) return;
+        const step = ambientAudio.step;
+        const barIdx = Math.floor(step / 8) % track.chords.length;
+        const chord = track.chords[barIdx];
+        const bassFreq = track.bass[barIdx];
+        const beatSec = track.tempoMs / 1000;
+
+        // Layer 1: Lush Stereo-Detuned Chord Pad on start of each 8-step bar
+        if (step % 8 === 0) {
+          chord.forEach((noteFreq, idx) => {
+            playFilteredVoice(noteFreq, beatSec * 7.6, track.padWave, 0.065, 950, idx % 2 === 0 ? -6 : 6);
+          });
+        }
+
+        // Layer 2: Warm Sub-Bass Pulse on beat 0 and beat 4
+        if (step % 4 === 0) {
+          playFilteredVoice(bassFreq, beatSec * 3.2, 'sine', 0.16, 360, 0);
+        }
+
+        // Layer 3: Expressive Melodic Lead / Arpeggio
+        const melFreq = track.melody[step % track.melody.length];
+        if (melFreq > 0) {
+          const cutoff = theme === 'winter' ? 2800 : theme === 'sports' ? 1900 : 1350;
+          playFilteredVoice(melFreq, beatSec * 1.55, track.leadWave, 0.11, cutoff, 4);
+        }
+
+        // Layer 4: Theme-Specific Rhythmic Pulse & Ambient Foley (Fire Crackle / Vinyl / Hi-Hat)
+        if (track.crackle && Math.random() > 0.35) {
+          playNoiseTexture(0.045, 'bandpass', theme === 'fire' ? 1800 + Math.random() * 1400 : 2600, 0.032);
+        }
+        if ((track.groove === 'lofi' || track.groove === 'neosoul') && step % 2 === 1) {
+          playNoiseTexture(0.05, 'highpass', 5200, 0.025);
+        }
+        if (track.groove === 'stadium' && step % 2 === 0) {
+          playFilteredVoice(step % 4 === 0 ? 68 : 110, 0.14, 'triangle', 0.11, 240, 0);
+          playNoiseTexture(0.04, 'highpass', 6000, 0.03);
+        }
+
+        ambientAudio.step++;
+      };
+
+      tick();
+      ambientAudio.loopTimer = setInterval(tick, track.tempoMs);
+    }
+
+    function stopAmbientLoop(updateUI = true) {
+      if (ambientAudio.loopTimer) {
+        clearInterval(ambientAudio.loopTimer);
+        ambientAudio.loopTimer = null;
+      }
+      ambientAudio.isPlaying = false;
+      if (updateUI) updateSoundUI();
+    }
+
+    function switchAmbientThemeMusic(theme) {
+      if (!ambientAudio.isPlaying || isAuthScreenActive) return;
+      if (ambientAudio.activeTheme !== theme) {
+        startAmbientLoop(theme);
+      }
+    }
+
+    function toggleAmbientSound() {
+      if (isAuthScreenActive) return;
+      if (ambientAudio.isPlaying) {
+        stopAmbientLoop(true);
+        showToast('Background theme music muted.', 'info');
+      } else {
+        startAmbientLoop(appearancePref.theme);
+        showToast(`Playing ${THEME_LABELS[appearancePref.theme]} ambient music`);
+      }
+    }
+
+    function updateAmbientVolume(val) {
+      ambientAudio.volume = Math.max(0.02, Math.min(0.5, Number(val) / 100));
+      if (ambientAudio.masterGain && ambientAudio.ctx) {
+        ambientAudio.masterGain.gain.setTargetAtTime(ambientAudio.volume * 0.38, ambientAudio.ctx.currentTime, 0.05);
+      }
+    }
+
+    function updateSoundUI() {
+      const label = document.getElementById('sound-toggle-label');
+      const icon = document.getElementById('sound-toggle-icon');
+      const eq = document.getElementById('theme-eq-badge');
+      if (label) label.textContent = ambientAudio.isPlaying ? 'Sound On' : 'Sound Off';
+      if (icon) icon.setAttribute('data-lucide', ambientAudio.isPlaying ? 'volume-2' : 'volume-x');
+      if (eq) {
+        if (ambientAudio.isPlaying) {
+          eq.classList.remove('eq-paused');
+        } else {
+          eq.classList.add('eq-paused');
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function handleUpdateProfile(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      currentUser.fullName = document.getElementById('edit-fullname').value.trim();
+      currentUser.collegeRoll = document.getElementById('edit-roll').value.trim();
+      currentUser.group = document.getElementById('edit-group').value;
+      currentUser.session = document.getElementById('edit-session').value;
+      currentUser.hscBatch = document.getElementById('edit-batch').value;
+      currentUser.socials = {
+        facebook: document.getElementById('social-facebook').value.trim(),
+        instagram: document.getElementById('social-instagram').value.trim(),
+        github: document.getElementById('social-github').value.trim(),
+        linkedin: document.getElementById('social-linkedin').value.trim(),
+        youtube: document.getElementById('social-youtube').value.trim(),
+        discord: document.getElementById('social-discord').value.trim()
+      };
+
+      const accounts = getAllAccounts();
+      const key = currentUser.identifier.toLowerCase();
+      if (accounts[key]) {
+        accounts[key] = { ...accounts[key], ...currentUser, appearance: { ...appearancePref } };
+        saveAllAccounts(accounts);
+      }
+
+      updateUserProfileUI();
+      renderRememberedAccounts();
+      closeModal('profile-modal');
+      showToast('Profile, photo & social accounts updated!');
+    }
+
+    // =====================================================================
+    // ACCOUNT STORAGE, AUTHENTICATION & AVATAR/SOCIAL HELPERS
+    // =====================================================================
+    function getAllAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAllAccounts(accounts) {
+      try {
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+      } catch (e) {
+        showToast('Storage limit reached while saving profile data.', 'info');
+      }
+    }
+
+    function getUserDashboardKey(uid) {
+      return `ndc_academic_hub_dash_v3_${uid}`;
+    }
+
+    function loadUserDashboard(uid) {
+      try {
+        const raw = localStorage.getItem(getUserDashboardKey(uid));
+        return raw ? JSON.parse(raw) : createEmptyDashboardState();
+      } catch (e) {
+        return createEmptyDashboardState();
+      }
+    }
+
+    function saveState() {
+      if (!currentUser || !currentUser.uid) return;
+      try {
+        localStorage.setItem(getUserDashboardKey(currentUser.uid), JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const loginTab = document.getElementById('auth-tab-login');
+      const signupTab = document.getElementById('auth-tab-signup');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+        loginTab.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold transition theme-primary-btn shadow cursor-pointer';
+        signupTab.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold transition theme-text-muted cursor-pointer';
+      } else {
+        loginForm.classList.add('hidden');
+        signupForm.classList.remove('hidden');
+        signupTab.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold transition theme-primary-btn shadow cursor-pointer';
+        loginTab.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold transition theme-text-muted cursor-pointer';
+      }
+    }
+
+    function renderRememberedAccounts() {
+      const accounts = Object.values(getAllAccounts());
+      const section = document.getElementById('remembered-accounts-section');
+      const list = document.getElementById('remembered-accounts-list');
+      if (!section || !list) return;
+
+      if (accounts.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      list.innerHTML = accounts.map(acc => {
+        const initials = (acc.fullName || 'ST').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        const avatarHtml = acc.avatarUrl
+          ? `<img src="${acc.avatarUrl}" alt="${acc.fullName}" class="w-5 h-5 rounded-full object-cover" />`
+          : `<span class="w-5 h-5 rounded-full theme-primary-btn inline-flex items-center justify-center text-[9px] font-mono font-bold">${initials}</span>`;
+        return `
+          <button type="button" onclick="quickFillAccount('${acc.identifier.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl glass-card border text-xs font-semibold theme-text-primary hover:opacity-90 transition cursor-pointer">
+            ${avatarHtml}
+            <span>${acc.fullName}</span>
+            <span class="text-[10px] font-mono theme-text-muted">(${acc.collegeRoll})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function quickFillAccount(identifier) {
+      switchAuthTab('login');
+      const accounts = getAllAccounts();
+      const acc = accounts[identifier.toLowerCase()];
+      if (!acc) return;
+      document.getElementById('login-identifier').value = acc.identifier;
+      document.getElementById('login-password').value = acc.password || '';
+      const dashboard = loadUserDashboard(acc.uid);
+      localStorage.setItem(ACTIVE_SESSION_KEY, acc.identifier.toLowerCase());
+      enterDashboard(acc, dashboard);
+      showToast(`Welcome back, ${acc.fullName}!`);
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const fullName = document.getElementById('signup-fullname').value.trim();
+      const collegeRoll = document.getElementById('signup-roll').value.trim();
+      const group = document.getElementById('signup-group').value;
+      const session = document.getElementById('signup-session').value;
+      const hscBatch = document.getElementById('signup-batch').value;
+      const identifier = document.getElementById('signup-identifier').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const confirmPassword = document.getElementById('signup-confirm-password').value;
+
+      if (password.length < 3 || password.length > 12) {
+        showToast('Password must be between 3 and 12 characters.', 'info');
+        return;
+      }
+      if (password !== confirmPassword) {
+        showToast('Passwords do not match. Please confirm again.', 'info');
+        return;
+      }
+
+      const accounts = getAllAccounts();
+      const key = identifier.toLowerCase();
+      if (accounts[key]) {
+        showToast('An account with this Email or Student ID already exists. Please Log In.', 'info');
+        switchAuthTab('login');
+        document.getElementById('login-identifier').value = identifier;
+        return;
+      }
+
+      const uid = 'uid_' + Date.now();
+      const newProfile = {
+        uid,
+        fullName,
+        collegeRoll,
+        group,
+        session,
+        hscBatch,
+        identifier,
+        password,
+        avatarUrl: '',
+        socials: { facebook: '', instagram: '', github: '', linkedin: '', youtube: '', discord: '' },
+        appearance: { mode: 'dark', theme: 'winter' }
+      };
+
+      accounts[key] = newProfile;
+      saveAllAccounts(accounts);
+
+      const emptyDash = createEmptyDashboardState();
+      localStorage.setItem(getUserDashboardKey(uid), JSON.stringify(emptyDash));
+      localStorage.setItem(ACTIVE_SESSION_KEY, key);
+
+      e.target.reset();
+      enterDashboard(newProfile, emptyDash);
+      showToast(`Account created for ${fullName}! Starting with a clean dashboard.`);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('login-identifier').value.trim();
+      const password = document.getElementById('login-password').value;
+      const accounts = getAllAccounts();
+      const key = identifier.toLowerCase();
+
+      const matched = accounts[key] || Object.values(accounts).find(a => a.collegeRoll.toLowerCase() === key);
+      if (!matched) {
+        showToast('No account found with that ID. Please Sign Up first.', 'info');
+        return;
+      }
+      if (matched.password !== password) {
+        showToast('Incorrect password. Please try again.', 'info');
+        return;
+      }
+
+      const matchedKey = matched.identifier.toLowerCase();
+      localStorage.setItem(ACTIVE_SESSION_KEY, matchedKey);
+      const dashboard = loadUserDashboard(matched.uid);
+      enterDashboard(matched, dashboard);
+      showToast(`Welcome back, ${matched.fullName}!`);
+    }
+
+    function renderAvatarElements(initials) {
+      const targets = [
+        document.getElementById('sidebar-user-avatar'),
+        document.getElementById('mobile-user-avatar'),
+        document.getElementById('header-user-avatar-mini'),
+        document.getElementById('modal-avatar-inner')
+      ];
+      targets.forEach(el => {
+        if (!el) return;
+        if (currentUser && currentUser.avatarUrl) {
+          el.innerHTML = `<img src="${currentUser.avatarUrl}" alt="${currentUser.fullName}" class="w-full h-full object-cover" />`;
+        } else {
+          el.textContent = initials;
+        }
+      });
+    }
+
+    function handleProfilePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !currentUser) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        currentUser.avatarUrl = evt.target.result;
+        const initials = (currentUser.fullName || 'ST').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        renderAvatarElements(initials);
+        showToast('Photo preview loaded! Click "Save Changes" to keep it.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeProfilePhoto() {
+      if (!currentUser) return;
+      currentUser.avatarUrl = '';
+      const initials = (currentUser.fullName || 'ST').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      renderAvatarElements(initials);
+      showToast('Profile photo removed.', 'info');
+    }
+
+    function openProfileModal() {
+      if (!currentUser) return;
+      document.getElementById('profile-identifier-display').textContent = `ID: ${currentUser.identifier}`;
+      document.getElementById('edit-fullname').value = currentUser.fullName || '';
+      document.getElementById('edit-roll').value = currentUser.collegeRoll || '';
+      document.getElementById('edit-group').value = currentUser.group || 'Group 1';
+      document.getElementById('edit-session').value = currentUser.session || '2026-2027';
+      document.getElementById('edit-batch').value = currentUser.hscBatch || 'HSC 2028';
+
+      const s = currentUser.socials || {};
+      document.getElementById('social-facebook').value = s.facebook || '';
+      document.getElementById('social-instagram').value = s.instagram || '';
+      document.getElementById('social-github').value = s.github || '';
+      document.getElementById('social-linkedin').value = s.linkedin || '';
+      document.getElementById('social-youtube').value = s.youtube || '';
+      document.getElementById('social-discord').value = s.discord || '';
+
+      const initials = (currentUser.fullName || 'ST').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      renderAvatarElements(initials);
+      openModal('profile-modal');
+    }
+
+    function updateUserProfileUI() {
+      if (!currentUser) return;
+      const initials = (currentUser.fullName || 'ST').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      renderAvatarElements(initials);
+
+      document.getElementById('sidebar-user-name').textContent = currentUser.fullName;
+      document.getElementById('sidebar-user-roll').textContent = `Roll: ${currentUser.collegeRoll}`;
+      document.getElementById('sidebar-user-group').textContent = currentUser.group;
+      document.getElementById('sidebar-user-session').textContent = currentUser.session;
+      document.getElementById('sidebar-user-batch').textContent = currentUser.hscBatch;
+
+      document.getElementById('mobile-user-subtitle').textContent = `${currentUser.group} • ${currentUser.hscBatch}`;
+      document.getElementById('header-user-meta').textContent = `${currentUser.group} • Session ${currentUser.session} • ${currentUser.hscBatch}`;
+      document.getElementById('header-user-badge').textContent = `${currentUser.fullName} (${currentUser.collegeRoll})`;
+
+      // Render Connected Social Badges in Sidebar
+      const socialsBox = document.getElementById('sidebar-socials-container');
+      if (socialsBox) {
+        const s = currentUser.socials || {};
+        const platforms = [
+          { key: 'facebook', label: 'FB', prefix: 'https://facebook.com/' },
+          { key: 'instagram', label: 'IG', prefix: 'https://instagram.com/' },
+          { key: 'github', label: 'GH', prefix: 'https://github.com/' },
+          { key: 'linkedin', label: 'IN', prefix: 'https://linkedin.com/in/' },
+          { key: 'youtube', label: 'YT', prefix: 'https://youtube.com/' },
+          { key: 'discord', label: 'DC', prefix: '' }
+        ];
+        const activeSocials = platforms.filter(p => s[p.key]);
+        socialsBox.innerHTML = activeSocials.map(p => {
+          const val = s[p.key];
+          if (p.key === 'discord') {
+            return `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono glass-card border theme-accent-text" title="Discord: ${val}">DC: ${val}</span>`;
+          }
+          const href = val.startsWith('http') ? val : `${p.prefix}${val.replace(/^@/, '')}`;
+          return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md text-[10px] font-mono glass-card border theme-accent-text hover:opacity-85 transition" title="${p.key}: ${val}">${p.label}</a>`;
+        }).join('');
+      }
+    }
+
+    function handleLogout() {
+      stopAmbientLoop(true);
+      isAuthScreenActive = true;
+      localStorage.removeItem(ACTIVE_SESSION_KEY);
+      currentUser = null;
+      appState = createEmptyDashboardState();
+      renderRememberedAccounts();
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('sidebar').classList.add('hidden');
+      document.getElementById('sidebar').classList.remove('flex');
+      document.getElementById('app-mobile-header').classList.add('hidden');
+      document.getElementById('app-main').classList.add('hidden');
+      applyAppearance();
+      lucide.createIcons();
+      showToast('Logged out. Your account & progress remain saved.', 'info');
+    }
+
+    function enterDashboard(userProfile, userDashboard) {
+      isAuthScreenActive = false;
+      currentUser = {
+        ...userProfile,
+        avatarUrl: userProfile.avatarUrl || '',
+        socials: userProfile.socials || {
+          facebook: '',
+          instagram: '',
+          github: '',
+          linkedin: '',
+          youtube: '',
+          discord: ''
+        }
+      };
+
+      if (userProfile.appearance) {
+        appearancePref.mode = userProfile.appearance.mode === 'light' ? 'light' : 'dark';
+        appearancePref.theme = VALID_THEMES.includes(userProfile.appearance.theme) ? userProfile.appearance.theme : 'winter';
+        saveAppearancePref();
+      }
+
+      appState = {
+        marks: Array.isArray(userDashboard?.marks) ? userDashboard.marks : [],
+        routine: Array.isArray(userDashboard?.routine) ? userDashboard.routine : [],
+        syllabus: Array.isArray(userDashboard?.syllabus) ? userDashboard.syllabus : [],
+        plans: Array.isArray(userDashboard?.plans) ? userDashboard.plans : [],
+        questions: Array.isArray(userDashboard?.questions) ? userDashboard.questions : []
+      };
+
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('sidebar').classList.remove('hidden');
+      document.getElementById('sidebar').classList.add('flex');
+      document.getElementById('app-mobile-header').classList.remove('hidden');
+      document.getElementById('app-main').classList.remove('hidden');
+
+      applyAppearance();
+      updateSoundUI();
+      updateUserProfileUI();
+      renderAll();
+      switchTab('overview');
+    }
+
+    // Toast Feedback Helper
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-slate-900/95 border-emerald-400/50 text-emerald-300'
+        : 'bg-slate-900/95 border-sky-400/50 text-sky-300';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border ${colors} shadow-xl text-xs font-semibold flex items-center gap-2 transition-all duration-300`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-current"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // Populate Subject Dropdowns & Default Dates
+    function populateSubjectDropdowns() {
+      const selectIds = [
+        'score-subject',
+        'routine-subject',
+        'chapter-subject',
+        'plan-subject',
+        'q-subject'
+      ];
+      selectIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join('');
+      });
+
+      ['marks-filter-subject', 'questions-filter-subject'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = `<option value="ALL">All Subjects</option>` + SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join('');
+      });
+
+      const todayISO = new Date().toISOString().split('T')[0];
+      ['score-date', 'routine-date', 'plan-date'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = todayISO;
+      });
+    }
+
+    // Tab Navigation Logic
+    const TAB_TITLES = {
+      overview: 'Overview & Marks Analytics',
+      routine: 'Exam & Quiz Routine',
+      syllabus: 'HSC Science Syllabus Tracker',
+      studies: 'Completed & Incomplete Studies',
+      planner: 'Plan to Complete Studies',
+      questions: 'Questions for Completed Studies'
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`tab-${tabId}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabId;
+        if (isTarget) {
+          btn.className = 'nav-btn active w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer theme-subtle border theme-accent-text';
+        } else {
+          btn.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer theme-text-secondary hover:opacity-85';
+        }
+      });
+
+      document.getElementById('page-title').textContent = TAB_TITLES[tabId] || 'NDC Academic Hub';
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+    }
+
+    // NCTB Grade Calculator
+    function getGradeInfo(pct) {
+      if (pct >= 80) return { grade: 'A+', gpa: '5.00', color: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' };
+      if (pct >= 70) return { grade: 'A', gpa: '4.00', color: 'text-sky-400 bg-sky-500/15 border-sky-500/30' };
+      if (pct >= 60) return { grade: 'A-', gpa: '3.50', color: 'text-indigo-400 bg-indigo-500/15 border-indigo-500/30' };
+      if (pct >= 50) return { grade: 'B', gpa: '3.00', color: 'text-amber-400 bg-amber-500/15 border-amber-500/30' };
+      if (pct >= 40) return { grade: 'C', gpa: '2.00', color: 'text-orange-400 bg-orange-500/15 border-orange-500/30' };
+      if (pct >= 33) return { grade: 'D', gpa: '1.00', color: 'text-slate-300 bg-slate-500/15 border-slate-500/30' };
+      return { grade: 'F', gpa: '0.00', color: 'text-rose-400 bg-rose-500/15 border-rose-500/30' };
+    }
+
+    // =====================================================================
+    // RENDER 1: OVERVIEW, KPIs, SUBJECT BARS & MARKS TABLE
+    // =====================================================================
+    function renderOverviewAndMarks() {
+      const quizzes = appState.marks.filter(m => m.type === 'Quiz');
+      const terms = appState.marks.filter(m => m.type === 'Term');
+
+      const quizAvg = quizzes.length
+        ? quizzes.reduce((acc, m) => acc + (m.obtained / m.total) * 100, 0) / quizzes.length
+        : 0;
+      const termAvg = terms.length
+        ? terms.reduce((acc, m) => acc + (m.obtained / m.total) * 100, 0) / terms.length
+        : 0;
+
+      // KPI 1 & 2
+      document.getElementById('kpi-quiz-avg').textContent = `${quizAvg.toFixed(1)}%`;
+      document.getElementById('kpi-quiz-sub').textContent = `Across ${quizzes.length} recorded quiz${quizzes.length === 1 ? '' : 'zes'}`;
+
+      document.getElementById('kpi-term-avg').textContent = `${termAvg.toFixed(1)}%`;
+      const termGpaEl = document.getElementById('kpi-term-gpa');
+      if (terms.length > 0) {
+        const termGrade = getGradeInfo(termAvg);
+        termGpaEl.textContent = `Est. GPA: ${termGrade.gpa} (${termGrade.grade})`;
+        termGpaEl.className = 'text-xs text-emerald-400 font-medium mt-1.5';
+      } else {
+        termGpaEl.textContent = 'Est. GPA: 0.00 (No Data)';
+        termGpaEl.className = 'text-xs text-slate-400 font-medium mt-1.5';
+      }
+
+      // Combined Standing (20% Quiz + 80% Term)
+      const combined = (quizzes.length && terms.length)
+        ? (quizAvg * 0.2 + termAvg * 0.8)
+        : (termAvg || quizAvg);
+      const combBadge = document.getElementById('combined-grade-badge');
+      document.getElementById('combined-avg-display').textContent = `${combined.toFixed(1)}%`;
+      if (appState.marks.length > 0) {
+        const combGrade = getGradeInfo(combined);
+        combBadge.textContent = `${combGrade.grade} (${combGrade.gpa})`;
+        combBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border ${combGrade.color}`;
+      } else {
+        combBadge.textContent = 'N/A (0.00)';
+        combBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border text-slate-400 bg-slate-800/70 border-slate-700';
+      }
+
+      // Subject-Wise Performance Bars
+      const barsContainer = document.getElementById('subject-bars-container');
+      const subjectStats = SUBJECTS.map(subj => {
+        const sQuizzes = quizzes.filter(m => m.subject === subj);
+        const sTerms = terms.filter(m => m.subject === subj);
+        const qPct = sQuizzes.length ? sQuizzes.reduce((a, m) => a + (m.obtained / m.total) * 100, 0) / sQuizzes.length : 0;
+        const tPct = sTerms.length ? sTerms.reduce((a, m) => a + (m.obtained / m.total) * 100, 0) / sTerms.length : 0;
+        return { subj, qPct, tPct, hasData: sQuizzes.length > 0 || sTerms.length > 0 };
+      });
+
+      barsContainer.innerHTML = subjectStats.map(st => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-slate-200">${st.subj}</span>
+            <div class="flex items-center gap-3 font-mono text-[11px]">
+              <span class="text-sky-400">Q: ${st.qPct.toFixed(0)}%</span>
+              <span class="text-emerald-400">T: ${st.tPct.toFixed(0)}%</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 h-2">
+            <div class="bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: ${st.qPct}%"></div>
+            </div>
+            <div class="bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: ${st.tPct}%"></div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Priority Attention List
+      const focusList = document.getElementById('focus-subjects-list');
+      const activeStats = subjectStats.filter(s => s.hasData).map(s => ({
+        subj: s.subj,
+        avg: (s.qPct && s.tPct) ? (s.qPct * 0.2 + s.tPct * 0.8) : (s.tPct || s.qPct)
+      })).sort((a, b) => a.avg - b.avg);
+
+      if (activeStats.length === 0) {
+        focusList.innerHTML = `<p class="text-xs text-slate-500">No exam scores recorded yet. Add Quiz or Term marks to see subject insights.</p>`;
+      } else {
+        focusList.innerHTML = activeStats.slice(0, 3).map(item => `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800 text-xs">
+            <span class="text-slate-200 truncate">${item.subj}</span>
+            <span class="font-mono font-bold ${item.avg < 60 ? 'text-rose-400' : item.avg < 80 ? 'text-amber-400' : 'text-emerald-400'}">${item.avg.toFixed(1)}%</span>
+          </div>
+        `).join('');
+      }
+
+      renderMarks();
+    }
+
+    function renderMarks() {
+      const subjFilter = document.getElementById('marks-filter-subject').value;
+      const typeFilter = document.getElementById('marks-filter-type').value;
+
+      const filtered = appState.marks.filter(m => {
+        const matchSubj = subjFilter === 'ALL' || m.subject === subjFilter;
+        const matchType = typeFilter === 'ALL' || m.type === typeFilter;
+        return matchSubj && matchType;
+      });
+
+      const tbody = document.getElementById('marks-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-xs text-slate-400">No marks recorded yet. Click "+ Add Quiz / Term Score" to enter your first result.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(m => {
+        const pct = (m.obtained / m.total) * 100;
+        const gradeInfo = getGradeInfo(pct);
+        const typeBadge = m.type === 'Quiz'
+          ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+          : 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30';
+
+        return `
+          <tr class="hover:bg-slate-800/35 transition">
+            <td class="py-3 px-3 font-medium text-slate-200">${m.subject}</td>
+            <td class="py-3 px-3 text-slate-300">${m.title}</td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-mono border ${typeBadge}">${m.type}</span>
+            </td>
+            <td class="py-3 px-3 font-mono text-xs text-slate-400">${m.date || '—'}</td>
+            <td class="py-3 px-3 font-mono text-slate-200">${m.obtained} / ${m.total}</td>
+            <td class="py-3 px-3 font-mono font-semibold text-white">${pct.toFixed(1)}%</td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold border ${gradeInfo.color}">${gradeInfo.grade}</span>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <button onclick="deleteMark('${m.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer" title="Delete Score">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function adjustTotalMarksDefault() {
+      const type = document.getElementById('score-type').value;
+      document.getElementById('score-total').value = type === 'Quiz' ? 20 : 100;
+    }
+
+    function handleAddScore(e) {
+      e.preventDefault();
+      const subject = document.getElementById('score-subject').value;
+      const type = document.getElementById('score-type').value;
+      const title = document.getElementById('score-title').value.trim();
+      const obtained = parseFloat(document.getElementById('score-obtained').value);
+      const total = parseFloat(document.getElementById('score-total').value);
+      const date = document.getElementById('score-date').value;
+
+      if (obtained > total) {
+        showToast('Obtained marks cannot exceed total marks.', 'info');
+        return;
+      }
+
+      appState.marks.unshift({
+        id: 'm_' + Date.now(),
+        subject,
+        title,
+        type,
+        obtained,
+        total,
+        date
+      });
+
+      saveState();
+      renderOverviewAndMarks();
+      closeModal('add-score-modal');
+      e.target.reset();
+      document.getElementById('score-date').value = new Date().toISOString().split('T')[0];
+      adjustTotalMarksDefault();
+      showToast(`Added ${subject} (${title}) score!`);
+    }
+
+    function deleteMark(id) {
+      appState.marks = appState.marks.filter(m => m.id !== id);
+      saveState();
+      renderOverviewAndMarks();
+      showToast('Score removed from ledger.', 'info');
+    }
+
+    // =====================================================================
+    // RENDER 2: ROUTINE (QUIZ & TERMINAL EXAM SCHEDULE)
+    // =====================================================================
+    function setRoutineFilter(filter) {
+      routineFilter = filter;
+      document.querySelectorAll('.rf-btn').forEach(btn => {
+        if (btn.id === `rf-${filter}`) {
+          btn.className = 'rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-400 text-slate-950 cursor-pointer';
+        } else {
+          btn.className = 'rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white cursor-pointer';
+        }
+      });
+      renderRoutine();
+    }
+
+    function renderRoutine() {
+      const sorted = [...appState.routine].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+      // Update KPI 4: Next Upcoming Exam
+      const upcoming = sorted.filter(r => !r.completed);
+      if (upcoming.length > 0) {
+        const next = upcoming[0];
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const examDate = new Date(next.date);
+        const diffDays = Math.ceil((examDate - today) / (1000 * 60 * 60 * 24));
+        const dayText = diffDays === 0 ? 'Today!' : diffDays > 0 ? `In ${diffDays} Day${diffDays > 1 ? 's' : ''}` : `${Math.abs(diffDays)}d ago`;
+        document.getElementById('kpi-next-exam-days').textContent = dayText;
+        document.getElementById('kpi-next-exam-name').textContent = `${next.subject} (${next.type})`;
+      } else {
+        document.getElementById('kpi-next-exam-days').textContent = '--';
+        document.getElementById('kpi-next-exam-name').textContent = 'No Upcoming Exam';
+      }
+
+      const filtered = sorted.filter(r => {
+        if (routineFilter === 'UPCOMING') return !r.completed;
+        if (routineFilter === 'COMPLETED') return r.completed;
+        return true;
+      });
+      const grid = document.getElementById('routine-grid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-xs text-slate-400">No exams or quizzes found for this filter. Click "+ Add Exam Date" to build your routine.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const d = new Date(item.date);
+        const formattedDate = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        const typeColor = item.type === 'Quiz'
+          ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+          : 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30';
+
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between ${item.completed ? 'opacity-65' : ''}">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold border ${typeColor}">${item.type}</span>
+                  <span class="text-xs font-mono text-slate-400">${formattedDate}</span>
+                </div>
+                <button onclick="deleteRoutine('${item.id}')" class="text-slate-500 hover:text-rose-400 transition cursor-pointer" title="Remove">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <h4 class="text-base font-bold text-white ${item.completed ? 'line-through text-slate-400' : ''}">${item.subject}</h4>
+              <p class="text-xs text-slate-300 mt-1.5">${item.scope}</p>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-slate-800/80 text-xs">
+              <span class="inline-flex items-center gap-1.5 font-mono text-slate-400">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-sky-400"></i> ${item.time}
+              </span>
+              <button onclick="toggleRoutineStatus('${item.id}')" class="px-3 py-1 rounded-lg font-semibold transition cursor-pointer ${item.completed ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25'}">
+                ${item.completed ? '✓ Completed' : 'Upcoming'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function toggleRoutineStatus(id) {
+      const item = appState.routine.find(r => r.id === id);
+      if (item) {
+        item.completed = !item.completed;
+        saveState();
+        renderRoutine();
+        showToast(item.completed ? 'Marked exam as completed!' : 'Marked exam as upcoming.');
+      }
+    }
+
+    function handleAddRoutine(e) {
+      e.preventDefault();
+      appState.routine.push({
+        id: 'r_' + Date.now(),
+        subject: document.getElementById('routine-subject').value,
+        type: document.getElementById('routine-type').value,
+        date: document.getElementById('routine-date').value,
+        time: document.getElementById('routine-time').value,
+        scope: document.getElementById('routine-scope').value.trim(),
+        completed: false
+      });
+      saveState();
+      renderRoutine();
+      closeModal('add-routine-modal');
+      e.target.reset();
+      document.getElementById('routine-date').value = new Date().toISOString().split('T')[0];
+      showToast('Added new exam to routine!');
+    }
+
+    function deleteRoutine(id) {
+      appState.routine = appState.routine.filter(r => r.id !== id);
+      saveState();
+      renderRoutine();
+      showToast('Removed item from routine.', 'info');
+    }
+
+    // =====================================================================
+    // RENDER 3 & 4: SYLLABUS TRACKER + COMPLETED & INCOMPLETE STUDIES
+    // =====================================================================
+    function renderSyllabusAndStudies() {
+      const totalChapters = appState.syllabus.length;
+      const completedChapters = appState.syllabus.filter(c => c.completed);
+      const incompleteChapters = appState.syllabus.filter(c => !c.completed);
+      const pct = totalChapters ? Math.round((completedChapters.length / totalChapters) * 100) : 0;
+
+      // Update Sidebar & Overview KPIs
+      document.getElementById('sidebar-syllabus-pct').textContent = `${pct}%`;
+      document.getElementById('sidebar-syllabus-bar').style.width = `${pct}%`;
+      document.getElementById('kpi-syllabus-pct').textContent = `${pct}%`;
+      document.getElementById('kpi-syllabus-count').textContent = `${completedChapters.length} of ${totalChapters} chapters finished`;
+      document.getElementById('nav-incomplete-badge').textContent = incompleteChapters.length;
+
+      // Render Syllabus Grid grouped by Subject
+      const syllabusGrid = document.getElementById('syllabus-subjects-grid');
+      syllabusGrid.innerHTML = SUBJECTS.map(subj => {
+        const chapters = appState.syllabus.filter(c => c.subject === subj);
+        const doneCount = chapters.filter(c => c.completed).length;
+        const subPct = chapters.length ? Math.round((doneCount / chapters.length) * 100) : 0;
+
+        return `
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-bold text-white text-sm sm:text-base">${subj}</h4>
+              <span class="font-mono text-xs font-bold text-sky-400">${doneCount}/${chapters.length} (${subPct}%)</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-4">
+              <div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full transition-all duration-500" style="width: ${subPct}%"></div>
+            </div>
+            <div class="space-y-2.5">
+              ${chapters.length === 0 ? `<p class="text-xs text-slate-500">0 chapters added. Click "+ Add Chapter" above to add topics for this subject.</p>` : chapters.map(ch => `
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900/65 hover:bg-slate-900 border border-slate-800/80 transition">
+                  <label class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
+                    <input type="checkbox" class="neon-checkbox" ${ch.completed ? 'checked' : ''} onchange="toggleChapter('${ch.id}')">
+                    <span class="text-xs sm:text-sm truncate ${ch.completed ? 'line-through text-slate-400' : 'text-slate-200'}">${ch.title}</span>
+                  </label>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="font-mono text-[11px] text-slate-400">${ch.hours}h</span>
+                    <button onclick="deleteChapter('${ch.id}')" class="text-slate-500 hover:text-rose-400 transition cursor-pointer" title="Delete Chapter">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Tab 4: Completed vs Incomplete Studies
+      document.getElementById('studies-completed-count').textContent = `${completedChapters.length} Chapter${completedChapters.length === 1 ? '' : 's'}`;
+      document.getElementById('studies-incomplete-count').textContent = `${incompleteChapters.length} Chapter${incompleteChapters.length === 1 ? '' : 's'}`;
+
+      const priorityOrder = { High: 1, Medium: 2, Low: 3 };
+      const sortedIncomplete = [...incompleteChapters].sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
+
+      const incList = document.getElementById('incomplete-studies-list');
+      incList.innerHTML = sortedIncomplete.length === 0
+        ? `<div class="p-6 text-center text-xs text-slate-400 bg-slate-900/60 rounded-xl border border-slate-800">0 incomplete chapters. Add chapters in the Syllabus Tracker to track what remains.</div>`
+        : sortedIncomplete.map(ch => {
+            const pBadge = ch.priority === 'High'
+              ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+              : ch.priority === 'Medium'
+                ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                : 'bg-slate-700/40 text-slate-300 border-slate-600/40';
+            return `
+              <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-[11px] font-semibold text-sky-400">${ch.subject}</span>
+                    <select onchange="changeChapterPriority('${ch.id}', this.value)" class="px-2 py-0.5 rounded text-[10px] font-mono border cursor-pointer focus:outline-none ${pBadge}" title="Change Priority">
+                      <option value="High" ${ch.priority === 'High' ? 'selected' : ''} class="bg-slate-900 text-rose-300">High Priority</option>
+                      <option value="Medium" ${ch.priority === 'Medium' ? 'selected' : ''} class="bg-slate-900 text-amber-300">Medium Priority</option>
+                      <option value="Low" ${ch.priority === 'Low' ? 'selected' : ''} class="bg-slate-900 text-slate-300">Low Priority</option>
+                    </select>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-100 truncate">${ch.title}</p>
+                  <p class="text-[11px] text-slate-400 font-mono mt-0.5">Est. Time: ${ch.hours} hrs</p>
+                </div>
+                <button onclick="toggleChapter('${ch.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition cursor-pointer">
+                  Mark Done
+                </button>
+              </div>
+            `;
+          }).join('');
+
+      const compList = document.getElementById('completed-studies-list');
+      compList.innerHTML = completedChapters.length === 0
+        ? `<div class="p-6 text-center text-xs text-slate-400">No completed chapters yet. Check off chapters in the Syllabus Tracker!</div>`
+        : completedChapters.map(ch => {
+            const isMastered = ch.mastery === 'Mastered';
+            const mBadge = isMastered
+              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+              : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+            return `
+              <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="text-[11px] font-semibold text-emerald-400">${ch.subject}</span>
+                    <span class="text-[11px] font-mono text-slate-500">Done: ${ch.completedDate || 'Recently'}</span>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-100 truncate">${ch.title}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button onclick="toggleMastery('${ch.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border cursor-pointer ${mBadge}" title="Click to toggle Mastery status">
+                    ${ch.mastery}
+                  </button>
+                  <button onclick="toggleChapter('${ch.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-300 hover:bg-slate-800 cursor-pointer" title="Move back to Incomplete">
+                    <i data-lucide="undo-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      // Update Planner Projection Text
+      const remainingHours = incompleteChapters.reduce((sum, c) => sum + Number(c.hours || 0), 0);
+      if (incompleteChapters.length === 0) {
+        document.getElementById('planner-projection-text').textContent =
+          'You currently have 0 incomplete chapters. Add syllabus chapters in the Syllabus Tracker to generate study time projections.';
+      } else {
+        const daysNeeded = Math.max(1, Math.ceil(remainingHours / 2.5));
+        document.getElementById('planner-projection-text').textContent =
+          `You have ${incompleteChapters.length} incomplete chapters (~${remainingHours} study hours remaining). Studying 2.5 hrs/day will complete your entire syllabus in ${daysNeeded} days.`;
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleChapter(id) {
+      const ch = appState.syllabus.find(c => c.id === id);
+      if (ch) {
+        ch.completed = !ch.completed;
+        ch.completedDate = ch.completed ? new Date().toISOString().split('T')[0] : null;
+        saveState();
+        renderSyllabusAndStudies();
+        showToast(ch.completed ? `Completed: ${ch.title}` : `Moved back to Incomplete Studies`);
+      }
+    }
+
+    function changeChapterPriority(id, newPriority) {
+      const ch = appState.syllabus.find(c => c.id === id);
+      if (ch) {
+        ch.priority = newPriority;
+        saveState();
+        renderSyllabusAndStudies();
+        showToast(`Priority set to ${newPriority}`);
+      }
+    }
+
+    function toggleMastery(id) {
+      const ch = appState.syllabus.find(c => c.id === id);
+      if (ch) {
+        ch.mastery = ch.mastery === 'Mastered' ? 'Needs Revision' : 'Mastered';
+        saveState();
+        renderSyllabusAndStudies();
+      }
+    }
+
+    function handleAddChapter(e) {
+      e.preventDefault();
+      appState.syllabus.push({
+        id: 's_' + Date.now(),
+        subject: document.getElementById('chapter-subject').value,
+        title: document.getElementById('chapter-title').value.trim(),
+        hours: parseInt(document.getElementById('chapter-hours').value, 10) || 4,
+        priority: document.getElementById('chapter-priority').value,
+        completed: false,
+        completedDate: null,
+        mastery: 'Needs Revision'
+      });
+      saveState();
+      renderSyllabusAndStudies();
+      closeModal('add-chapter-modal');
+      e.target.reset();
+      showToast('Chapter added to syllabus!');
+    }
+
+    function deleteChapter(id) {
+      appState.syllabus = appState.syllabus.filter(c => c.id !== id);
+      saveState();
+      renderSyllabusAndStudies();
+      showToast('Chapter removed from syllabus.', 'info');
+    }
+
+    // =====================================================================
+    // RENDER 5: PLAN TO COMPLETE STUDIES & FOCUS TIMER
+    // =====================================================================
+    function renderPlanner() {
+      const list = document.getElementById('study-plan-list');
+      const sorted = [...appState.plans].sort((a, b) => a.done - b.done || new Date(a.date) - new Date(b.date));
+
+      if (sorted.length === 0) {
+        list.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">No study milestones yet. Click "Add Study Goal" to schedule your next study session.</div>`;
+        return;
+      }
+
+      list.innerHTML = sorted.map(plan => `
+        <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800 flex items-center justify-between gap-3 ${plan.done ? 'opacity-60' : ''}">
+          <div class="flex items-center gap-3 min-w-0">
+            <input type="checkbox" class="neon-checkbox" ${plan.done ? 'checked' : ''} onchange="togglePlanDone('${plan.id}')">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                <span class="text-xs font-semibold text-indigo-400">${plan.subject}</span>
+                <span class="text-[11px] font-mono text-slate-400">Target: ${plan.date}</span>
+                <span class="text-[11px] font-mono text-emerald-400">${plan.duration}h</span>
+                <span class="px-2 py-0.2 rounded text-[10px] font-mono border ${plan.done ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border-amber-500/30'}">${plan.done ? 'Done' : 'Pending'}</span>
+              </div>
+              <p class="text-sm font-medium text-slate-100 truncate ${plan.done ? 'line-through text-slate-400' : ''}">${plan.task}</p>
+            </div>
+          </div>
+          <button onclick="deletePlan('${plan.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 transition shrink-0 cursor-pointer">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function togglePlanDone(id) {
+      const p = appState.plans.find(x => x.id === id);
+      if (p) {
+        p.done = !p.done;
+        saveState();
+        renderPlanner();
+        if (p.done) showToast('Study milestone completed! Keep going!');
+      }
+    }
+
+    function handleAddPlan(e) {
+      e.preventDefault();
+      appState.plans.push({
+        id: 'p_' + Date.now(),
+        subject: document.getElementById('plan-subject').value,
+        task: document.getElementById('plan-task').value.trim(),
+        date: document.getElementById('plan-date').value,
+        duration: parseFloat(document.getElementById('plan-duration').value) || 2,
+        done: false
+      });
+      saveState();
+      renderPlanner();
+      closeModal('add-plan-modal');
+      e.target.reset();
+      document.getElementById('plan-date').value = new Date().toISOString().split('T')[0];
+      showToast('Study goal added to your plan!');
+    }
+
+    function deletePlan(id) {
+      appState.plans = appState.plans.filter(p => p.id !== id);
+      saveState();
+      renderPlanner();
+    }
+
+    // Pomodoro Timer Logic
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const secs = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Resume Focus';
+      } else {
+        btn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Start Focus';
+            showToast('25-minute NDC Focus Sprint complete! Take a 5-minute break.');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 25 * 60;
+      updateTimerDisplay();
+      document.getElementById('timer-toggle-btn').textContent = 'Start Focus';
+    }
+
+    // =====================================================================
+    // RENDER 6: QUESTIONS FOR COMPLETED STUDIES
+    // =====================================================================
+    function renderQuestions() {
+      document.getElementById('nav-questions-badge').textContent = appState.questions.length;
+      const filterSubj = document.getElementById('questions-filter-subject').value;
+      const filtered = appState.questions.filter(q => filterSubj === 'ALL' || q.subject === filterSubj);
+
+      const container = document.getElementById('questions-list');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-xs text-slate-400">No practice questions saved for this filter yet. Click "+ Add Practice Question" to build your revision bank.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(q => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${q.type}</span>
+                <span class="text-xs font-semibold text-sky-400">${q.subject}</span>
+              </div>
+              <button onclick="deleteQuestion('${q.id}')" class="text-slate-500 hover:text-rose-400 transition cursor-pointer">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-[11px] font-mono text-slate-400 mb-2">${q.chapter}</p>
+            <p class="text-sm font-medium text-slate-100 leading-relaxed">${q.prompt}</p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800/80">
+            <button onclick="toggleAnswer('${q.id}')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 hover:text-sky-300 cursor-pointer">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span id="ans-btn-${q.id}">Reveal Solution / Key Steps</span>
+            </button>
+            <div id="ans-box-${q.id}" class="hidden mt-2.5 p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-emerald-300 font-mono whitespace-pre-line leading-relaxed">
+              ${q.answer}
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function toggleAnswer(id) {
+      const box = document.getElementById(`ans-box-${id}`);
+      const btnText = document.getElementById(`ans-btn-${id}`);
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        box.classList.remove('hidden');
+        btnText.textContent = 'Hide Solution';
+      } else {
+        box.classList.add('hidden');
+        btnText.textContent = 'Reveal Solution / Key Steps';
+      }
+    }
+
+    function handleAddQuestion(e) {
+      e.preventDefault();
+      appState.questions.unshift({
+        id: 'q_' + Date.now(),
+        subject: document.getElementById('q-subject').value,
+        type: document.getElementById('q-type').value,
+        chapter: document.getElementById('q-chapter').value.trim(),
+        prompt: document.getElementById('q-prompt').value.trim(),
+        answer: document.getElementById('q-answer').value.trim()
+      });
+      saveState();
+      renderQuestions();
+      closeModal('add-question-modal');
+      e.target.reset();
+      showToast('Added practice question to your bank!');
+    }
+
+    function deleteQuestion(id) {
+      appState.questions = appState.questions.filter(q => q.id !== id);
+      saveState();
+      renderQuestions();
+    }
+
+    // =====================================================================
+    // MODALS, EXPORT & RESET CONTROLS
+    // =====================================================================
+    // MODALS & AUTOMATIC PERSISTENCE
+    // =====================================================================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function renderAll() {
+      renderOverviewAndMarks();
+      renderRoutine();
+      renderSyllabusAndStudies();
+      renderPlanner();
+      renderQuestions();
+      lucide.createIcons();
+    }
+
+    // Initialization & Automatic Session Restore
+    window.addEventListener('DOMContentLoaded', () => {
+      isAuthScreenActive = true;
+      loadAppearancePref();
+      applyAppearance();
+      animateThemeCanvas();
+
+      const now = new Date();
+      document.getElementById('current-date-display').textContent = now.toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      populateSubjectDropdowns();
+      renderRememberedAccounts();
+      lucide.createIcons();
+
+      // Navigation Click Listeners
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Mobile Drawer Listeners
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+      });
+      document.getElementById('close-sidebar-btn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+      });
+
+      // Automatically restore remembered student session & progress
+      const savedSessionKey = localStorage.getItem(ACTIVE_SESSION_KEY);
+      if (savedSessionKey) {
+        const accounts = getAllAccounts();
+        const existingProfile = accounts[savedSessionKey];
+        if (existingProfile) {
+          const dashboard = loadUserDashboard(existingProfile.uid);
+          enterDashboard(existingProfile, dashboard);
+        } else {
+          localStorage.removeItem(ACTIVE_SESSION_KEY);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
