@@ -829,7 +829,7 @@
         <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>
         Profile, Socials & Theme
       </button>
-      <button onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 transition cursor-pointer">
+      <button onclick="requestLogout()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 transition cursor-pointer">
         <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
         Log Out
       </button>
@@ -1549,7 +1549,7 @@
         </div>
 
         <div class="flex items-center justify-between pt-3 border-t border-[var(--border-soft)]">
-          <button type="button" onclick="closeModal('profile-modal'); handleLogout();" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 transition cursor-pointer">
+          <button type="button" onclick="closeModal('profile-modal'); requestLogout();" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 transition cursor-pointer">
             <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Log Out
           </button>
           <div class="flex items-center gap-2">
@@ -1558,6 +1558,37 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal 8: Logout Confirmation Modal -->
+  <div id="logout-confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-sm p-6 border border-rose-500/30 shadow-2xl">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
+          <i data-lucide="log-out" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold theme-text-primary">Confirm Log Out</h3>
+          <p class="text-[11px] font-mono theme-text-muted">NDC Academic Hub Session</p>
+        </div>
+      </div>
+
+      <p class="text-sm theme-text-secondary leading-relaxed mb-2">
+        Are you sure you want to log out?
+      </p>
+      <p class="text-xs theme-text-muted mb-5">
+        Your account details, photo, and academic progress are automatically saved in this browser for your next sign-in.
+      </p>
+
+      <div class="flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeModal('logout-confirm-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold theme-subtle border theme-text-secondary hover:opacity-90 transition cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmLogout()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-600 text-white shadow-md transition cursor-pointer">
+          Yes, Log Out
+        </button>
+      </div>
     </div>
   </div>
 
@@ -2651,13 +2682,23 @@
         const activeSocials = platforms.filter(p => s[p.key]);
         socialsBox.innerHTML = activeSocials.map(p => {
           const val = s[p.key];
-          if (p.key === 'discord') {
-            return `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono glass-card border theme-accent-text" title="Discord: ${val}">DC: ${val}</span>`;
+          const href = val.startsWith('http') ? val : (p.prefix ? `${p.prefix}${val.replace(/^@/, '')}` : '');
+          if (href) {
+            return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold glass-card border theme-accent-text hover:opacity-85 transition" title="${p.label}: ${val}">${p.label}</a>`;
           }
-          const href = val.startsWith('http') ? val : `${p.prefix}${val.replace(/^@/, '')}`;
-          return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md text-[10px] font-mono glass-card border theme-accent-text hover:opacity-85 transition" title="${p.key}: ${val}">${p.label}</a>`;
+          return `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold glass-card border theme-secondary-text" title="${p.label}: ${val}">${p.label}: ${val}</span>`;
         }).join('');
       }
+    }
+
+    function requestLogout() {
+      openModal('logout-confirm-modal');
+      lucide.createIcons();
+    }
+
+    function confirmLogout() {
+      closeModal('logout-confirm-modal');
+      handleLogout();
     }
 
     function handleLogout() {
